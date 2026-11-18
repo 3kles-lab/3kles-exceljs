@@ -58,6 +58,7 @@
     "test:dist": "node -r ts-node/register/files node_modules/mocha/bin/mocha.js --extension ts --require ./test/config/setup.ts test/dist --recursive",
     "test:manual": "node -r ts-node/register test/manual/app.ts",
     "test:package": "npm run build && node -r ts-node/register tools/qualify-package.ts",
+    "test:comparison": "npm run build && node build/benchmarks/compare-protobi.js",
     "package:stage": "node -r ts-node/register tools/stage-package.ts",
     "package:dry-run": "npm run build && node -r ts-node/register tools/pack.ts --dry-run",
     "package:pack": "npm run build && node -r ts-node/register tools/pack.ts",
