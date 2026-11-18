@@ -2,6 +2,7 @@ import fs = require('fs');
 import Archiver = require('archiver');
 
 import StreamBuf = require('../../utils/stream-buf');
+import zipOptions = require('./zip-options');
 
 import RelType = require('../../xlsx/rel-type');
 import StylesXform = require('../../xlsx/xform/style/styles-xform');
@@ -45,7 +46,7 @@ class WorkbookWriter {
     this._worksheets = [];
     this.views = [];
 
-    this.zipOptions = options.zip;
+    this.zipOptions = zipOptions(options.zip);
 
     this.media = [];
     this.commentRefs = [];

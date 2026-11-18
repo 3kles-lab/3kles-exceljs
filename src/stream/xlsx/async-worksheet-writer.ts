@@ -149,9 +149,13 @@ class AsyncWorksheetWriter extends WorksheetWriter {
     return fragment;
   }
 
-  async _writeSerialized(method: string, ...args: any[]): Promise<void> {
-    const fragment = this._serialize(method, ...args);
-    if (fragment !== undefined) await this._part.write(fragment);
+  _writeSerialized(method: string, ...args: any[]): Promise<void> {
+    try {
+      const fragment = this._serialize(method, ...args);
+      return fragment === undefined ? Promise.resolve() : this._part.write(fragment);
+    } catch (error) {
+      return Promise.reject(error);
+    }
   }
 
   async _ensureOpen(): Promise<void> {
@@ -176,7 +180,7 @@ class AsyncWorksheetWriter extends WorksheetWriter {
     if (this.committed || this._closing) {
       throw codedError('ERR_XLSX_WORKSHEET_COMMITTED', 'The worksheet has already been committed');
     }
-    await this._ensureOpen();
+    if (!this._headerWritten) await this._ensureOpen();
     while (this._rows.length && this._rowZero <= number) {
       const row = this._rows[0];
       if (row) await this._writeSerialized('_writeRow', row);

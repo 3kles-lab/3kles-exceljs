@@ -30,6 +30,14 @@
 
 ### Fixed
 
+- Preserve imported table data, totals, header settings and editable ranges
+  without overwriting worksheet cells during XLSX loading.
+- Preserve explicit empty strings in document and streaming readers, including
+  shared strings and inline text boundaries, while retaining absent-cell nulls.
+- Reduce per-row Promise/generator overhead in streaming commits and default
+  compressor output to bounded 64 KiB blocks to reduce destination write calls.
+  Explicit ZIP options and the async transport's queue bounds remain honored.
+
 - Group automated and manual tests under test, measurements under benchmarks,
   and focused diagnostics under tools/qualification. Keep generated output
   under dist/build and ordinary development conventions in docs/development.md.

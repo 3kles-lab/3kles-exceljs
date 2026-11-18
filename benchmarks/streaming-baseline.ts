@@ -140,6 +140,7 @@ async function runCase(input: any = {}) {
   const started = performance.now();
   const disk: fs.WriteStream & {closed?: boolean} = fs.createWriteStream(filename, {flags: 'wx', highWaterMark: 65536});
   let outputBytes = 0;
+  let outputChunks = 0;
   let releaseGate;
   let delayedWrite;
   let gatePassed = !options.gated;
@@ -148,6 +149,7 @@ async function runCase(input: any = {}) {
   const destination = new Writable({
     highWaterMark: 65536,
     write(chunk?: any, encoding?: any, callback?: any) {
+      outputChunks++;
       firstSinkWrite();
       const write = () => {
         outputBytes += chunk.length;
@@ -263,7 +265,7 @@ async function runCase(input: any = {}) {
         yieldPurpose: 'observation only; no flow control'},
       start, midpoint, generated, end, peaks, samples, allRowCommitsVoid,
       durationMs, rowsPerSecond: options.rows / (durationMs / 1000),
-      outputBytes, outputStatBytes: fs.statSync(filename).size, validation,
+      outputBytes, outputChunks, effectiveZipOptions: workbook.zipOptions, outputStatBytes: fs.statSync(filename).size, validation,
       peakDefinition: 'sampled writer phase only; sums of logical queues may include shared buffers'};
   } finally {
     stopped = true;

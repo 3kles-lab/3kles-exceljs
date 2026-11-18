@@ -19,7 +19,6 @@ const {performance} = require('perf_hooks');
 const {StringDecoder} = require('string_decoder');
 import unzipper = require('unzipper');
 const {SaxesParser} = require('saxes');
-const Excel: typeof import('../index.d') = require(repositoryRoot(__dirname));
 
 const crcTable = Array.from({length: 256}, (_, value) => {
   for (let bit = 0; bit < 8; bit++) value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
@@ -137,11 +136,14 @@ async function runCase(input: any = {}) {
     useSharedStrings: false, useStyles: true, timeoutMs: 180000, rssLimitMiB: 512, ...input};
   assert(Number.isSafeInteger(options.rows) && options.rows >= 0);
   assert(Number.isInteger(options.delayMs) && options.delayMs >= 0);
+  const modulePath = options.modulePath ? path.resolve(options.modulePath) : repositoryRoot(__dirname);
+  const Excel: typeof import('../index.d') = require(modulePath);
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), '3kles-async-qualification-'));
   const filename = path.join(directory, 'volume.xlsx');
   const disk: fs.WriteStream & {closed?: boolean} = fs.createWriteStream(filename, {flags: 'wx', highWaterMark: 65536});
   let delayedWrite;
   let outputBytes = 0;
+  let outputChunks = 0;
   let writer;
   let failure;
   let rejectFailure;
@@ -152,6 +154,7 @@ async function runCase(input: any = {}) {
   const destination = new Writable({
     highWaterMark: 65536,
     write(chunk?: any, encoding?: any, callback?: any) {
+      outputChunks++;
       outputBytes += chunk.length;
       if (options.delayMs) delayedWrite = setTimeout(() => {
         delayedWrite = undefined;
@@ -258,8 +261,8 @@ async function runCase(input: any = {}) {
     const runtimeFiles = ['async-workbook-writer.js', 'async-worksheet-writer.js', 'async-sheet-parts.js', 'async-zip-transport.js'];
     return {status: 'completed', options, sha: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
       sourceSha256: Object.fromEntries(runtimeFiles.map(file => [file,
-        crypto.createHash('sha256').update(fs.readFileSync(path.join(repositoryRoot(__dirname), 'dist/stream/xlsx', file))).digest('hex')])),
-      package: require(path.join(repositoryRoot(__dirname), 'package.json')).version, versions: process.versions, execArgv: process.execArgv,
+        crypto.createHash('sha256').update(fs.readFileSync(path.join(modulePath, 'dist/stream/xlsx', file))).digest('hex')])),
+      modulePath, package: require(path.join(modulePath, 'package.json')).version, versions: process.versions, execArgv: process.execArgv,
       dependencies: Object.fromEntries(['archiver', 'readable-stream', 'jszip', 'unzipper', 'saxes']
         .map(name => [name, require(`${name}/package.json`).version])),
       flowControl: {sourceReadableHighWaterMark: sheet._part && sheet._part.stream.readableHighWaterMark,
@@ -271,7 +274,8 @@ async function runCase(input: any = {}) {
       heapSizeLimitBytes: v8.getHeapStatistics().heap_size_limit,
       dataset: {seed: '0x12345678', generator: 'xorshift32 13/17/5', columns: 12, charactersPerCell: 80,
         style: 'A font bold alternating', yieldEvery: 128, yieldPurpose: 'observation only; commits await actual flow control'},
-      start, generated, end, peaks, samples, outputBytes, outputStatBytes: fs.statSync(filename).size,
+      start, generated, end, peaks, samples, outputBytes, outputChunks, effectiveZipOptions: writer.zipOptions,
+      outputStatBytes: fs.statSync(filename).size,
       durationMs, rowsPerSecond: options.rows / (durationMs / 1000), awaitingCommitMs,
       awaitMeasurement: 'Sum of full public commitAsync durations, including serialization; not exclusive downstream waiting time',
       validation, peakDefinition: 'Sampled writer phase only; logical queue counters may share backing storage; validation excluded'};

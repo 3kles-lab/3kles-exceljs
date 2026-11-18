@@ -66,11 +66,10 @@ describe('AsyncWorkbookWriter fidelity against the legacy writer', function() {
     assert.strictEqual(sheet.getCell('G1').result, 0);
     assert.strictEqual(sheet.getCell('H1').result, false);
     assert.strictEqual(sheet.getCell('I1').result, 2);
-    // The existing reader returns null for '', so prove its written type/value
-    // in OOXML instead of disguising that separate reader limitation as a fix.
+    // Both the written string type and its empty readback are preserved (RD-01).
     assert(/\bt="str"/.test(xmlCell(xml, 'C1')));
     assert(/<v(?:\s*\/>|><\/v>)/.test(xmlCell(xml, 'C1')));
-    assert.strictEqual(sheet.getCell('C1').value, null);
+    assert.strictEqual(sheet.getCell('C1').value, '');
     assert(/<v>0<\/v>/.test(xmlCell(xml, 'G1')));
     assert(/\bt="b"/.test(xmlCell(xml, 'H1')));
     assert(/<v>0<\/v>/.test(xmlCell(xml, 'H1')));

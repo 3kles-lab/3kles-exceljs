@@ -303,10 +303,18 @@ class CellXform extends BaseXform {
 
       case 'v':
         this.currentNode = 'v';
+        // Empty string payloads do not produce SAX text events. Keep them
+        // distinct from cells with no value element (and from empty numbers).
+        if (this.t === 'str') this.model.value = '';
+        return true;
+
+      case 'is':
+        if (this.t === 'inlineStr') this.model.value = '';
         return true;
 
       case 't':
         this.currentNode = 't';
+        if (this.model.value === undefined) this.model.value = '';
         return true;
 
       case 'r':
@@ -351,7 +359,7 @@ class CellXform extends BaseXform {
         // first guess on cell type
         if (model.formula || model.shareType) {
           model.type = Enums.ValueType.Formula;
-          if (model.value) {
+          if (model.value !== undefined) {
             if (this.t === 'str') {
               model.result = utils.xmlDecode(model.value);
             } else if (this.t === 'b') {
