@@ -1,6 +1,6 @@
 {
   "name": "@3kles/3kles-exceljs",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "3KLES ExcelJS - XLSX and CSV workbook library with asynchronous streaming",
   "type": "commonjs",
   "main": "dist/index.js",
