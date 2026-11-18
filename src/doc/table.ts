@@ -242,39 +242,43 @@ class Table {
   }
 
   load(worksheet?: any) {
-    // where the table will read necessary features from a loaded sheet
+    // Table XML describes the range and columns; its data is already present
+    // in the worksheet. Hydrate the editable model without writing those cells.
     const {table} = this;
-    const {row, col} = table.tl;
-    let count = 0;
-    if (table.headerRow) {
-      const r = worksheet.getRow(row + count++);
-      table.columns.forEach((column, j) => {
-        const cell = r.getCell(col + j);
-        cell.value = column.name;
-      });
+    const range = colCache.decode(table.tableRef || table.ref);
+    const row = range.top || range.row;
+    const col = range.left || range.col;
+    const bottom = range.bottom || range.row;
+    const right = range.right || range.col;
+    if (right - col + 1 !== table.columns.length) {
+      throw new Error('Table range width must match its column definitions');
     }
-    table.rows.forEach(data => {
-      const r = worksheet.getRow(row + count++);
-      data.forEach((value, j) => {
-        const cell = r.getCell(col + j);
-        cell.value = value;
-      });
-    });
-
+    table.ref = colCache.encodeAddress(row, col);
+    table.tl = colCache.decodeAddress(table.ref);
+    const firstDataRow = row + (table.headerRow ? 1 : 0);
+    const lastDataRow = bottom - (table.totalsRow ? 1 : 0);
+    table.rows = [];
+    for (let rowNumber = firstDataRow; rowNumber <= lastDataRow; rowNumber++) {
+      const worksheetRow = worksheet.findRow(rowNumber);
+      table.rows.push(table.columns.map((_column, index) => {
+        const cell = worksheetRow && worksheetRow.findCell(col + index);
+        if (!cell) return null;
+        const value = cell.value;
+        // FormulaValue.value omits falsy cached results. Preserve them in the
+        // table model so a later edit/store does not discard an existing cache.
+        if (value && (value.formula || value.sharedFormula) && cell.result !== undefined) {
+          value.result = cell.result;
+        }
+        return value;
+      }));
+    }
     if (table.totalsRow) {
-      const r = worksheet.getRow(row + count++);
+      const totalsRow = worksheet.findRow(bottom);
       table.columns.forEach((column, j) => {
-        const cell = r.getCell(col + j);
-        if (j === 0) {
-          cell.value = column.totalsRowLabel;
-        } else {
-          const formula = this.getFormula(column);
-          if (formula) {
-            cell.value = {
-              formula: column.totalsRowFormula,
-              result: column.totalsRowResult,
-            };
-          }
+        const cell = totalsRow && totalsRow.findCell(col + j);
+        if (cell && cell.formula) {
+          column.totalsRowFormula = cell.formula;
+          column.totalsRowResult = cell.result;
         }
       });
     }
@@ -340,6 +344,7 @@ class Table {
     }
 
     this.store();
+    this._cache = null;
   }
 
   addRow(values?: any, rowNumber?: any) {
@@ -378,8 +383,8 @@ class Table {
       const {row, col} = this.table.tl;
       const {width, tableHeight} = this;
 
-      // Update the ref to include all current data
-      this.table.ref = colCache.encode(row, col, row + tableHeight - 1, col + width - 1);
+      // ref is the public top-left cell; tableRef is the full OOXML range.
+      this.table.tableRef = colCache.encode(row, col, row + tableHeight - 1, col + width - 1);
 
       // Update autoFilterRef if table has headers (for filter buttons)
       // For Excel tables, autoFilter should just reference the header row

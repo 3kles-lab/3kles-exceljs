@@ -5,6 +5,7 @@ import path = require('path');
 const {promisify} = require('util');
 const {Writable}: typeof import('stream') = require('stream');
 import Archiver = require('archiver');
+import zipOptions = require('./zip-options');
 import WorkbookWriter = require('./workbook-writer');
 import AsyncWorksheetWriter = require('./async-worksheet-writer');
 import AsyncZipTransport = require('./async-zip-transport');
@@ -94,8 +95,8 @@ class AsyncWorkbookWriter implements AsyncZipTransport.Supervisor {
     this.views = [];
     this.media = [];
     this.commentRefs = [];
-    this.zipOptions = options.zip;
-    this.zip = Archiver('zip', options.zip);
+    this.zipOptions = zipOptions(options.zip);
+    this.zip = Archiver('zip', this.zipOptions);
     this._filename = options.filename === undefined ? null : path.resolve(options.filename);
     this.stream = options.stream || fs.createWriteStream(this._filename, {flags: 'wx'});
     this.track(this.zip);
@@ -222,11 +223,14 @@ class AsyncWorkbookWriter implements AsyncZipTransport.Supervisor {
     try { this._assertOpen(); } catch (error) { return Promise.reject(error); }
     const operation: {key: object; promise?: Promise<void>} = {key};
     this._operation = operation;
-    operation.promise = Promise.resolve().then(fn).catch(error => {
-      this.fail(error);
-      throw this._terminalError;
-    }).finally(() => {
+    const complete = () => {
       if (this._operation === operation) this._operation = null;
+    };
+    operation.promise = Promise.resolve().then(fn).then(complete, error => {
+      try {
+        this.fail(error);
+        throw this._terminalError;
+      } finally { complete(); }
     });
     return operation.promise;
   }

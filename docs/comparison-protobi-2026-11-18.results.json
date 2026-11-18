@@ -1,0 +1,3339 @@
+{
+  "date": "2026-11-18",
+  "verdict": "No functional regression detected; measured performance tradeoffs and inherited reader defects remain",
+  "evidence": {
+    "main": ".baseline/comparison-20261118-main/summary.json",
+    "large": ".baseline/comparison-20261118-large/summary.json",
+    "suites": "docs/reports/comparison-20261118-suites-124109977-summary.json",
+    "mutation": ".baseline/comparison-20261118-mutation/summary.json",
+    "runtimeProof": ".baseline/comparison-suites-runtime-proof-20261118.json"
+  },
+  "environment": {
+    "node": "v24.21.0",
+    "host": {
+      "platform": "win32",
+      "release": "10.0.26200",
+      "architecture": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 7 155H"
+    },
+    "dependencies": {
+      "archiver": "7.0.1",
+      "readable-stream": "3.6.2",
+      "jszip": "3.10.1",
+      "unzipper": "0.10.14",
+      "saxes": "5.0.1"
+    }
+  },
+  "current": {
+    "name": "@3kles/3kles-exceljs",
+    "version": "1.0.0",
+    "gitHead": "b74e295d77a742de69b554e3da3834e1f605bde6"
+  },
+  "baseline": {
+    "name": "@protobi/exceljs",
+    "version": "4.4.0-protobi.10",
+    "commit": "46db092b8a08a498c008f98f69404bb97c9985c2",
+    "archiveSha256": "5b45f5f9f5efd718b33e494ec05d197493dd065343bafa2f36f645ec235a533b",
+    "freshlyExtracted": true
+  },
+  "hashes": {
+    "package-lock.json": "119d371c3e802b8d90f91599756b2b6ced23fa40d94a7bc534b3383e5ad122b8",
+    "dist/index.js": "c5e01c2834349e8b0fc32cf7a9ff39ef6a4744025f706bc88b3c6f4b8278054d",
+    "dist/doc/row.js": "d3bc7d8774986a9719767ed07f7f40f4518af9bbf6150a17c35a3451b54fa563",
+    "dist/doc/worksheet.js": "e2f209158cbc89ab6b698117b69037fb942a20b75e9ac76c271565c85f6b63be",
+    "dist/stream/xlsx/worksheet-writer.js": "530cc770d44f976a0d5c50e94005df0bdd39599b32637221559ef438dfaa5e8d",
+    "dist/stream/xlsx/async-workbook-writer.js": "1acc9bd111741853f7380f150334d3267340212e2e6a9ab7456a67f96d829cc1",
+    "dist/stream/xlsx/async-zip-transport.js": "58a1257b45aa131a78eabc83a841a4f8f8cb6c507534645a6b2aa73a7dacdd35",
+    "build/benchmarks/compare-protobi.js": "da95af334df727bda51e294bada8093bbb5ded9165dc8cf30bde6d4330a18663",
+    "build/tools/comparison/functional.js": "17de6f9898814640bdb36534c8801b14da5a3a1fa13c8a6e1c47cfaeaeb14fc6",
+    "build/tools/comparison/lifecycle.js": "29aec06a0f83666b2829cabfe3638ebd8c2bbd219cd50575ce1d866269be3c09",
+    "build/benchmarks/streaming-baseline.js": "859e19e5a64233d1f3b741c321be090a67ab61bb8537e4e7c3ab3e69e98b59eb",
+    "build/benchmarks/async-streaming-qualification.js": "4247badb4c310e63ef19542f851c5278b6ed82e8e64c54267176b6ef4948d431"
+  },
+  "suites": {
+    "prefix": "docs/reports/comparison-20261118-suites-124109977",
+    "startedAt": "2026-11-18T12:41:09.9995702+01:00",
+    "updatedAt": "2026-11-18T12:42:37.2976693+01:00",
+    "complete": true,
+    "durationMs": 87298,
+    "results": [
+      {
+        "stage": "test:unit",
+        "exitCode": 0,
+        "durationMs": 8567,
+        "passing": [
+          901
+        ],
+        "pending": [],
+        "failing": [],
+        "log": "docs/reports/comparison-20261118-suites-124109977-test-unit.log"
+      },
+      {
+        "stage": "test:integration",
+        "exitCode": 0,
+        "durationMs": 25878,
+        "passing": [
+          268
+        ],
+        "pending": [],
+        "failing": [],
+        "log": "docs/reports/comparison-20261118-suites-124109977-test-integration.log"
+      },
+      {
+        "stage": "test:end-to-end",
+        "exitCode": 0,
+        "durationMs": 4239,
+        "passing": [
+          1
+        ],
+        "pending": [],
+        "failing": [],
+        "log": "docs/reports/comparison-20261118-suites-124109977-test-end-to-end.log"
+      },
+      {
+        "stage": "test:typescript",
+        "exitCode": 0,
+        "durationMs": 3080,
+        "passing": [
+          3
+        ],
+        "pending": [],
+        "failing": [],
+        "log": "docs/reports/comparison-20261118-suites-124109977-test-typescript.log"
+      },
+      {
+        "stage": "test:browser",
+        "exitCode": 0,
+        "durationMs": 3821,
+        "passing": [
+          3
+        ],
+        "pending": [],
+        "failing": [],
+        "log": "docs/reports/comparison-20261118-suites-124109977-test-browser.log"
+      },
+      {
+        "stage": "test:dist",
+        "exitCode": 0,
+        "durationMs": 3148,
+        "passing": [
+          6
+        ],
+        "pending": [],
+        "failing": [],
+        "log": "docs/reports/comparison-20261118-suites-124109977-test-dist.log"
+      },
+      {
+        "stage": "test:es5",
+        "exitCode": 0,
+        "durationMs": 38418,
+        "passing": [
+          901,
+          268,
+          1
+        ],
+        "pending": [],
+        "failing": [],
+        "log": "docs/reports/comparison-20261118-suites-124109977-test-es5.log"
+      }
+    ],
+    "browser": {
+      "version": "HeadlessChrome/112.0.5614.0",
+      "jasmine": "3.8.0",
+      "passing": 3,
+      "pageErrors": 0,
+      "failedExpectations": 0
+    },
+    "totalPassing": 2352,
+    "totalPending": 0,
+    "totalFailing": 0,
+    "rebuilt": false
+  },
+  "runtimeProof": {
+    "runtimeOutputs": 756,
+    "changed": [],
+    "identical": true
+  },
+  "faultInjection": {
+    "intentionalCorruptionDetected": true,
+    "summary": {
+      "cases": 20,
+      "pass": 5,
+      "improvement": 3,
+      "regression": 7,
+      "shared-failure": 5,
+      "difference": 0
+    },
+    "regressions": [
+      "document-values",
+      "document-styles-layout",
+      "document-images-comments",
+      "document-pivot",
+      "document-1904-date-system",
+      "document-empty-string-readback",
+      "document-table-without-totals"
+    ]
+  },
+  "functional": {
+    "cases": [
+      {
+        "id": "document-values",
+        "category": "document",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7194,
+            "file": ".baseline/comparison-20261118-main/document-values/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7194,
+            "file": ".baseline/comparison-20261118-main/document-values/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "document-styles-layout",
+        "category": "document",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7224,
+            "file": ".baseline/comparison-20261118-main/document-styles-layout/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7224,
+            "file": ".baseline/comparison-20261118-main/document-styles-layout/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "document-images-comments",
+        "category": "document",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 9498,
+            "file": ".baseline/comparison-20261118-main/document-images-comments/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 9498,
+            "file": ".baseline/comparison-20261118-main/document-images-comments/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "document-table-totals-readback",
+        "category": "document",
+        "status": "shared-failure",
+        "variants": {
+          "baseline": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": false,
+                "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Total'\n- 'Écran <&>'\n"
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": false,
+                "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Total'\n- 'Écran <&>'\n"
+              }
+            ],
+            "bytes": 7632,
+            "file": ".baseline/comparison-20261118-main/document-table-totals-readback/baseline.xlsx"
+          },
+          "current": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": false,
+                "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Total'\n- 'Écran <&>'\n"
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": false,
+                "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Total'\n- 'Écran <&>'\n"
+              }
+            ],
+            "bytes": 7632,
+            "file": ".baseline/comparison-20261118-main/document-table-totals-readback/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "notes": [
+          "Both historical and current readers overwrite A2/B2 with totals while loading a table with totalsRow=true; ZIP payload contains the correct original data."
+        ],
+        "knownDefect": "TABLE-READ-01"
+      },
+      {
+        "id": "document-pivot",
+        "category": "document",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 10935,
+            "file": ".baseline/comparison-20261118-main/document-pivot/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 10934,
+            "file": ".baseline/comparison-20261118-main/document-pivot/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "notes": [
+          "Pivot UUID xr:uid alone is normalized. Pivot-reader support is limited; cache/field XML is checked directly."
+        ]
+      },
+      {
+        "id": "document-1904-date-system",
+        "category": "document",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6152,
+            "file": ".baseline/comparison-20261118-main/document-1904-date-system/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6152,
+            "file": ".baseline/comparison-20261118-main/document-1904-date-system/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "document-empty-styles",
+        "category": "document",
+        "status": "improvement",
+        "variants": {
+          "baseline": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": false,
+                "error": "OOXML stores empty row style"
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": false,
+                "error": "Cannot read properties of undefined (reading 'bold')"
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": false,
+                "error": "Cannot read properties of undefined (reading 'bold')"
+              }
+            ],
+            "bytes": 6646,
+            "file": ".baseline/comparison-20261118-main/document-empty-styles/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6675,
+            "file": ".baseline/comparison-20261118-main/document-empty-styles/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/styles.xml",
+                "leftSha256": "f6f322295f33b6fdebabb73ad410644b9613b07b36f59a4ec5f30789a4c7bf43",
+                "rightSha256": "56b569f872f275c4cc99723057877e9ef3ab0ae7d14723bf1488d3c1556fc6b3"
+              },
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "4d76160cb5c2437ca7ef4ae059d807cfb05529f8e99d02e1434eea87e6ddd767",
+                "rightSha256": "b78db37a5bb35a5ec4ec8c356ef38a15b3523156e2539d15ab22985985fd422a"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "expectedDifference": "Preserve styled rows and null/undefined cells without values"
+      },
+      {
+        "id": "document-empty-string-readback",
+        "category": "document",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6401,
+            "file": ".baseline/comparison-20261118-main/document-empty-string-readback/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6401,
+            "file": ".baseline/comparison-20261118-main/document-empty-string-readback/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "notes": [
+          "Known historical RD-01 is tested as an invariant, so a shared failure cannot be mistaken for compatibility success."
+        ]
+      },
+      {
+        "id": "csv-escaping-unicode",
+        "category": "csv",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "CSV serialized",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 92,
+            "file": ".baseline/comparison-20261118-main/csv-escaping-unicode/baseline.csv"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "CSV serialized",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 92,
+            "file": ".baseline/comparison-20261118-main/csv-escaping-unicode/current.csv"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "document-table-without-totals",
+        "category": "document",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7579,
+            "file": ".baseline/comparison-20261118-main/document-table-without-totals/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7579,
+            "file": ".baseline/comparison-20261118-main/document-table-without-totals/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "streaming-styles-false-shared-false",
+        "category": "streaming",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7420,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-false-shared-false/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7420,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-false-shared-false/current.xlsx"
+          },
+          "currentAsync": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7414,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-false-shared-false/currentAsync.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "baseline",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "current",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "streaming-styles-false-shared-true",
+        "category": "streaming",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7739,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-false-shared-true/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7739,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-false-shared-true/current.xlsx"
+          },
+          "currentAsync": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7733,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-false-shared-true/currentAsync.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "baseline",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "current",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "streaming-styles-true-shared-false",
+        "category": "streaming",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7502,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-true-shared-false/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7502,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-true-shared-false/current.xlsx"
+          },
+          "currentAsync": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7496,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-true-shared-false/currentAsync.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "baseline",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "current",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "streaming-styles-true-shared-true",
+        "category": "streaming",
+        "status": "pass",
+        "variants": {
+          "baseline": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7822,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-true-shared-true/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7822,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-true-shared-true/current.xlsx"
+          },
+          "currentAsync": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 7816,
+            "file": ".baseline/comparison-20261118-main/streaming-styles-true-shared-true/currentAsync.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "baseline",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "current",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ]
+      },
+      {
+        "id": "streaming-empty-styles",
+        "category": "streaming",
+        "status": "improvement",
+        "variants": {
+          "baseline": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": false,
+                "error": "OOXML stores empty row style"
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": false,
+                "error": "Cannot read properties of undefined (reading 'bold')"
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": false,
+                "error": "Cannot read properties of undefined (reading 'bold')"
+              }
+            ],
+            "bytes": 5662,
+            "file": ".baseline/comparison-20261118-main/streaming-empty-styles/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 5903,
+            "file": ".baseline/comparison-20261118-main/streaming-empty-styles/current.xlsx"
+          },
+          "currentAsync": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 5903,
+            "file": ".baseline/comparison-20261118-main/streaming-empty-styles/currentAsync.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/styles.xml",
+                "leftSha256": "ea6daf2a324ca4c472e0e2480333973ac48c529d1c1d3c29b352676a76f4a416",
+                "rightSha256": "56b569f872f275c4cc99723057877e9ef3ab0ae7d14723bf1488d3c1556fc6b3"
+              },
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "0604e3af5b1076ac4cb9e15e7da8f86edfb85df149efb1f6897cba155389d7cc",
+                "rightSha256": "83dd2de93880bdbf414c0e79d973ca6b60a14e575b847acb7a5539fac56abfd1"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "baseline",
+            "right": "currentAsync",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/styles.xml",
+                "leftSha256": "ea6daf2a324ca4c472e0e2480333973ac48c529d1c1d3c29b352676a76f4a416",
+                "rightSha256": "56b569f872f275c4cc99723057877e9ef3ab0ae7d14723bf1488d3c1556fc6b3"
+              },
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "0604e3af5b1076ac4cb9e15e7da8f86edfb85df149efb1f6897cba155389d7cc",
+                "rightSha256": "83dd2de93880bdbf414c0e79d973ca6b60a14e575b847acb7a5539fac56abfd1"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "current",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "expectedDifference": "Preserve styled rows and null/undefined cells without values"
+      },
+      {
+        "id": "streaming-empty-string-readback",
+        "category": "streaming",
+        "status": "shared-failure",
+        "variants": {
+          "baseline": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": false,
+                "error": "An explicit inline empty string should round trip as a string\n\nnull !== ''\n"
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": false,
+                "error": "An explicit inline empty string should round trip as a string\n\nnull !== ''\n"
+              }
+            ],
+            "bytes": 5651,
+            "file": ".baseline/comparison-20261118-main/streaming-empty-string-readback/baseline.xlsx"
+          },
+          "current": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": false,
+                "error": "An explicit inline empty string should round trip as a string\n\nnull !== ''\n"
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": false,
+                "error": "An explicit inline empty string should round trip as a string\n\nnull !== ''\n"
+              }
+            ],
+            "bytes": 5651,
+            "file": ".baseline/comparison-20261118-main/streaming-empty-string-readback/current.xlsx"
+          },
+          "currentAsync": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": false,
+                "error": "An explicit inline empty string should round trip as a string\n\nnull !== ''\n"
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": false,
+                "error": "An explicit inline empty string should round trip as a string\n\nnull !== ''\n"
+              }
+            ],
+            "bytes": 5651,
+            "file": ".baseline/comparison-20261118-main/streaming-empty-string-readback/currentAsync.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "baseline",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "current",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "notes": [
+          "Historical RD-01 affects inline empty strings; document shared-string round trips pass separately."
+        ],
+        "knownDefect": "RD-01"
+      },
+      {
+        "id": "document-default-view-absent",
+        "category": "document",
+        "status": "improvement",
+        "variants": {
+          "baseline": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": false,
+                "error": "Minimal Excel-compatible normal view"
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6403,
+            "file": ".baseline/comparison-20261118-main/document-default-view-absent/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6423,
+            "file": ".baseline/comparison-20261118-main/document-default-view-absent/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "edcef100d0ba7fb5d356781c7a9c179540f0ef9b59e85e042f26b7df9966be93",
+                "rightSha256": "1d43dc89b4bc4cf385afb9a2fefc6964230b0067ff5f52e127ea44a5abd8dd1d"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "expectedDifference": "Write a minimal normal sheetView without changing the public views array"
+      },
+      {
+        "id": "document-default-view-empty",
+        "category": "document",
+        "status": "improvement",
+        "variants": {
+          "baseline": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": false,
+                "error": "Minimal Excel-compatible normal view"
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6403,
+            "file": ".baseline/comparison-20261118-main/document-default-view-empty/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 6423,
+            "file": ".baseline/comparison-20261118-main/document-default-view-empty/current.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "edcef100d0ba7fb5d356781c7a9c179540f0ef9b59e85e042f26b7df9966be93",
+                "rightSha256": "1d43dc89b4bc4cf385afb9a2fefc6964230b0067ff5f52e127ea44a5abd8dd1d"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "expectedDifference": "Write a minimal normal sheetView without changing the public views array"
+      },
+      {
+        "id": "streaming-default-view-absent",
+        "category": "streaming",
+        "status": "improvement",
+        "variants": {
+          "baseline": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": false,
+                "error": "Minimal Excel-compatible normal view"
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 5631,
+            "file": ".baseline/comparison-20261118-main/streaming-default-view-absent/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 5653,
+            "file": ".baseline/comparison-20261118-main/streaming-default-view-absent/current.xlsx"
+          },
+          "currentAsync": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 5653,
+            "file": ".baseline/comparison-20261118-main/streaming-default-view-absent/currentAsync.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "36f87f28aaf9faf4e775b8966008e8d193ebf5a136f3efe0dce280278556d00d",
+                "rightSha256": "cdba7820ad1350267e6cf1c19ca02e6c28ab7750c2a66b25413e5243575e7a6e"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "baseline",
+            "right": "currentAsync",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "36f87f28aaf9faf4e775b8966008e8d193ebf5a136f3efe0dce280278556d00d",
+                "rightSha256": "cdba7820ad1350267e6cf1c19ca02e6c28ab7750c2a66b25413e5243575e7a6e"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "current",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "expectedDifference": "Write a minimal normal sheetView without changing the public views array"
+      },
+      {
+        "id": "streaming-default-view-empty",
+        "category": "streaming",
+        "status": "improvement",
+        "variants": {
+          "baseline": {
+            "ok": false,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": false,
+                "error": "Minimal Excel-compatible normal view"
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 5631,
+            "file": ".baseline/comparison-20261118-main/streaming-default-view-empty/baseline.xlsx"
+          },
+          "current": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 5653,
+            "file": ".baseline/comparison-20261118-main/streaming-default-view-empty/current.xlsx"
+          },
+          "currentAsync": {
+            "ok": true,
+            "assertions": [
+              {
+                "name": "All ZIP CRC32 and XML syntax",
+                "ok": true
+              },
+              {
+                "name": "Independent payload invariants",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with baseline",
+                "ok": true
+              },
+              {
+                "name": "Read and validate with current",
+                "ok": true
+              }
+            ],
+            "bytes": 5653,
+            "file": ".baseline/comparison-20261118-main/streaming-default-view-empty/currentAsync.xlsx"
+          }
+        },
+        "comparisons": [
+          {
+            "left": "baseline",
+            "right": "current",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "36f87f28aaf9faf4e775b8966008e8d193ebf5a136f3efe0dce280278556d00d",
+                "rightSha256": "cdba7820ad1350267e6cf1c19ca02e6c28ab7750c2a66b25413e5243575e7a6e"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "baseline",
+            "right": "currentAsync",
+            "identical": false,
+            "changedParts": [
+              {
+                "name": "xl/worksheets/sheet1.xml",
+                "leftSha256": "36f87f28aaf9faf4e775b8966008e8d193ebf5a136f3efe0dce280278556d00d",
+                "rightSha256": "cdba7820ad1350267e6cf1c19ca02e6c28ab7750c2a66b25413e5243575e7a6e"
+              }
+            ],
+            "addedParts": [],
+            "removedParts": []
+          },
+          {
+            "left": "current",
+            "right": "currentAsync",
+            "identical": true,
+            "changedParts": [],
+            "addedParts": [],
+            "removedParts": []
+          }
+        ],
+        "expectedDifference": "Write a minimal normal sheetView without changing the public views array"
+      }
+    ],
+    "summary": {
+      "cases": 20,
+      "pass": 12,
+      "improvement": 6,
+      "regression": 0,
+      "shared-failure": 2,
+      "difference": 0
+    },
+    "limitations": [
+      "Deterministic fixtures are a regression sample, not proof for every workbook or every Excel feature.",
+      "Both ExcelJS readers share ancestry; independent checks cover ZIP CRC32, SAX syntax and selected payload invariants.",
+      "XML attributes are sorted and inter-element indentation ignored; only generated pivot xr:uid is normalized. ZIP framing, timestamps and compression bytes are not compared.",
+      "Fixed created/modified metadata, explicit normal views and image bytes are held constant in parity fixtures.",
+      "Async fixtures use a memory sink to inspect outputs; these functional cases do not measure bounded memory or backpressure.",
+      "No Microsoft Excel/LibreOffice opening, formula recalculation, charts or full OOXML-schema validation is performed by this module."
+    ]
+  },
+  "lifecycle": {
+    "cases": [
+      {
+        "id": "legacy-sync-commit-contract",
+        "status": "pass",
+        "legacyComparison": "pass",
+        "observations": {
+          "baselineLegacy": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 37,
+            "details": {
+              "settlement": "resolved",
+              "writes": 305,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": true,
+              "finalCompleted": true,
+              "rowCommitReturn": "undefined",
+              "worksheetCommitReturn": "undefined"
+            }
+          },
+          "currentLegacy": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 15,
+            "details": {
+              "settlement": "resolved",
+              "writes": 305,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": true,
+              "finalCompleted": true,
+              "rowCommitReturn": "undefined",
+              "worksheetCommitReturn": "undefined"
+            }
+          },
+          "currentAsync": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 15,
+            "details": {
+              "settlement": "resolved",
+              "writes": 305,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": true,
+              "finalCompleted": true,
+              "rowCommitReturn": "Promise",
+              "worksheetCommitReturn": "Promise"
+            }
+          }
+        },
+        "note": "Legacy row/worksheet commits retain synchronous undefined returns; the additive async API returns promises."
+      },
+      {
+        "id": "EPIPE",
+        "status": "pass",
+        "legacyComparison": "pass",
+        "observations": {
+          "baselineLegacy": {
+            "ok": true,
+            "outcome": "rejected",
+            "durationMs": 3,
+            "error": {
+              "name": "Error",
+              "code": "EPIPE",
+              "message": "injected EPIPE"
+            },
+            "details": {
+              "settlement": "rejected",
+              "writes": 1,
+              "errors": [
+                {
+                  "name": "Error",
+                  "code": "EPIPE",
+                  "message": "injected EPIPE"
+                }
+              ],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "originalErrorIdentityPreserved": true
+            }
+          },
+          "currentLegacy": {
+            "ok": true,
+            "outcome": "rejected",
+            "durationMs": 2,
+            "error": {
+              "name": "Error",
+              "code": "EPIPE",
+              "message": "injected EPIPE"
+            },
+            "details": {
+              "settlement": "rejected",
+              "writes": 1,
+              "errors": [
+                {
+                  "name": "Error",
+                  "code": "EPIPE",
+                  "message": "injected EPIPE"
+                }
+              ],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "originalErrorIdentityPreserved": true
+            }
+          },
+          "currentAsync": {
+            "ok": true,
+            "outcome": "rejected",
+            "durationMs": 2,
+            "error": {
+              "name": "Error",
+              "code": "EPIPE",
+              "message": "injected EPIPE"
+            },
+            "details": {
+              "settlement": "rejected",
+              "writes": 1,
+              "errors": [
+                {
+                  "name": "Error",
+                  "code": "EPIPE",
+                  "message": "injected EPIPE"
+                }
+              ],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "originalErrorIdentityPreserved": true
+            }
+          }
+        }
+      },
+      {
+        "id": "ENOSPC",
+        "status": "pass",
+        "legacyComparison": "pass",
+        "observations": {
+          "baselineLegacy": {
+            "ok": true,
+            "outcome": "rejected",
+            "durationMs": 2,
+            "error": {
+              "name": "Error",
+              "code": "ENOSPC",
+              "message": "injected ENOSPC"
+            },
+            "details": {
+              "settlement": "rejected",
+              "writes": 1,
+              "errors": [
+                {
+                  "name": "Error",
+                  "code": "ENOSPC",
+                  "message": "injected ENOSPC"
+                }
+              ],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "originalErrorIdentityPreserved": true
+            }
+          },
+          "currentLegacy": {
+            "ok": true,
+            "outcome": "rejected",
+            "durationMs": 2,
+            "error": {
+              "name": "Error",
+              "code": "ENOSPC",
+              "message": "injected ENOSPC"
+            },
+            "details": {
+              "settlement": "rejected",
+              "writes": 1,
+              "errors": [
+                {
+                  "name": "Error",
+                  "code": "ENOSPC",
+                  "message": "injected ENOSPC"
+                }
+              ],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "originalErrorIdentityPreserved": true
+            }
+          },
+          "currentAsync": {
+            "ok": true,
+            "outcome": "rejected",
+            "durationMs": 1,
+            "error": {
+              "name": "Error",
+              "code": "ENOSPC",
+              "message": "injected ENOSPC"
+            },
+            "details": {
+              "settlement": "rejected",
+              "writes": 1,
+              "errors": [
+                {
+                  "name": "Error",
+                  "code": "ENOSPC",
+                  "message": "injected ENOSPC"
+                }
+              ],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "originalErrorIdentityPreserved": true
+            }
+          }
+        }
+      },
+      {
+        "id": "silent-premature-close",
+        "status": "improvement",
+        "legacyComparison": "shared-failure",
+        "observations": {
+          "baselineLegacy": {
+            "ok": false,
+            "outcome": "timeout",
+            "durationMs": 1510,
+            "details": {
+              "settlement": "timeout",
+              "writes": 1,
+              "errors": [],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "closeSeen": true,
+              "observationWindowMs": 1500
+            }
+          },
+          "currentLegacy": {
+            "ok": false,
+            "outcome": "timeout",
+            "durationMs": 1515,
+            "details": {
+              "settlement": "timeout",
+              "writes": 1,
+              "errors": [],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "closeSeen": true,
+              "observationWindowMs": 1500
+            }
+          },
+          "currentAsync": {
+            "ok": true,
+            "outcome": "rejected",
+            "durationMs": 1,
+            "error": {
+              "name": "Error",
+              "code": "ERR_STREAM_PREMATURE_CLOSE",
+              "message": "Stream closed before completion"
+            },
+            "details": {
+              "settlement": "rejected",
+              "writes": 1,
+              "errors": [],
+              "writableFinished": false,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "closeSeen": true,
+              "observationWindowMs": 1500
+            }
+          }
+        },
+        "note": "The legacy defect remains inherited when observed; rejection is supplied by the opt-in AsyncWorkbookWriter. Timeout proves pending at 1500 ms, not an infinite wait."
+      },
+      {
+        "id": "duplex-read-after-commit",
+        "status": "pass",
+        "legacyComparison": "pass",
+        "observations": {
+          "baselineLegacy": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 33,
+            "details": {
+              "settlement": "resolved",
+              "writes": 0,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "readableEndedAtCommit": false,
+              "zipCrc32Valid": true,
+              "readbackValid": true,
+              "bytes": 5911
+            }
+          },
+          "currentLegacy": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 20,
+            "details": {
+              "settlement": "resolved",
+              "writes": 0,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "readableEndedAtCommit": false,
+              "zipCrc32Valid": true,
+              "readbackValid": true,
+              "bytes": 5932
+            }
+          },
+          "currentAsync": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 15,
+            "details": {
+              "settlement": "resolved",
+              "writes": 0,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": false,
+              "finalCompleted": false,
+              "readableEndedAtCommit": false,
+              "zipCrc32Valid": true,
+              "readbackValid": true,
+              "bytes": 5932
+            }
+          }
+        }
+      },
+      {
+        "id": "delayed-final",
+        "status": "pass",
+        "legacyComparison": "pass",
+        "observations": {
+          "baselineLegacy": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 101,
+            "details": {
+              "settlement": "resolved",
+              "writes": 305,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": true,
+              "finalCompleted": true
+            }
+          },
+          "currentLegacy": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 94,
+            "details": {
+              "settlement": "resolved",
+              "writes": 305,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": true,
+              "finalCompleted": true
+            }
+          },
+          "currentAsync": {
+            "ok": true,
+            "outcome": "resolved",
+            "durationMs": 94,
+            "details": {
+              "settlement": "resolved",
+              "writes": 305,
+              "errors": [],
+              "writableFinished": true,
+              "finalStarted": true,
+              "finalCompleted": true
+            }
+          }
+        }
+      },
+      {
+        "id": "abort-blocked-producer",
+        "status": "pass",
+        "observations": {
+          "currentAsync": {
+            "ok": true,
+            "outcome": "aborted-and-cleaned",
+            "durationMs": 30,
+            "details": {
+              "producerBlockedBeforeAbort": true,
+              "pendingCommitRejected": true,
+              "sameAbortPromise": true,
+              "originalCancellationPreserved": true,
+              "destinationDestroyed": true,
+              "trackedStreams": 0,
+              "failureSubscribers": 0,
+              "consumerListenersPreserved": true
+            }
+          }
+        },
+        "note": "Async-only contract: baseline and current legacy writers do not provide this cancellation API."
+      },
+      {
+        "id": "abort-before-file-open",
+        "status": "pass",
+        "observations": {
+          "currentAsync": {
+            "ok": true,
+            "outcome": "partial-file-removed",
+            "durationMs": 7,
+            "details": {
+              "partialFileExists": false,
+              "trackedStreams": 0
+            }
+          }
+        },
+        "note": "Async-only contract: baseline and current legacy writers do not provide this cancellation API."
+      }
+    ],
+    "summary": {
+      "pass": 7,
+      "improvement": 1,
+      "regression": 0,
+      "sharedFailure": 0,
+      "inheritedLegacyFailures": 1
+    },
+    "limitations": [
+      "Lifecycle deadlines are diagnostic bounds (1500 ms), not throughput measurements or proof of infinite hangs.",
+      "Faulted outputs are deliberately invalid and are never counted as valid XLSX files.",
+      "Async cancellation is an additive API contract; it is not offered by the baseline legacy writer.",
+      "These probes cover native Node streams; browser and foreign stream implementations are outside this lifecycle comparison."
+    ]
+  },
+  "performance": {
+    "protocol": {
+      "main": {
+        "repeats": 3,
+        "modes": [
+          "protobi",
+          "current-legacy",
+          "current-async"
+        ],
+        "childHeapFlags": [
+          "--max-old-space-size=96",
+          "--max-semi-space-size=8"
+        ],
+        "order": "Rotate the three modes per repetition, sequential fresh child processes; functional checks precede performance",
+        "dataset": "xorshift32 seed 0x12345678, 12 columns, 80 characters per cell, alternating A font bold",
+        "fairness": "Same Node, machine, resolved dependencies, dataset, compression and sink; public commit protocol differs",
+        "peaks": "Sampled writer phase only, excludes module loading and readback; RSS includes native allocations",
+        "queueWarning": "Async logicalTotal and legacy zipQueues count different queues; do not compare their percentages",
+        "performancePolicy": "Report ranges and medians; no noisy timing threshold changes functional exit status"
+      },
+      "large": {
+        "repeats": 1,
+        "modes": [
+          "protobi",
+          "current-legacy",
+          "current-async"
+        ],
+        "childHeapFlags": [
+          "--max-old-space-size=96",
+          "--max-semi-space-size=8"
+        ],
+        "order": "Rotate the three modes per repetition, sequential fresh child processes; functional checks precede performance",
+        "dataset": "xorshift32 seed 0x12345678, 12 columns, 80 characters per cell, alternating A font bold",
+        "fairness": "Same Node, machine, resolved dependencies, dataset, compression and sink; public commit protocol differs",
+        "peaks": "Sampled writer phase only, excludes module loading and readback; RSS includes native allocations",
+        "queueWarning": "Async logicalTotal and legacy zipQueues count different queues; do not compare their percentages",
+        "performancePolicy": "Report ranges and medians; no noisy timing threshold changes functional exit status"
+      }
+    },
+    "statistics": [
+      {
+        "profile": "10k-fast",
+        "mode": "protobi",
+        "repetitions": 3,
+        "durationMs": {
+          "minimum": 1248,
+          "median": 1318,
+          "maximum": 1354
+        },
+        "peakRssBytes": {
+          "minimum": 125829120,
+          "median": 126685184,
+          "maximum": 127721472
+        },
+        "peakHeapBytes": {
+          "minimum": 32440312,
+          "median": 33536656,
+          "maximum": 33700224
+        },
+        "outputBytes": {
+          "minimum": 9062761,
+          "median": 9062761,
+          "maximum": 9062761
+        }
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-legacy",
+        "repetitions": 3,
+        "durationMs": {
+          "minimum": 1326,
+          "median": 1491,
+          "maximum": 1696
+        },
+        "peakRssBytes": {
+          "minimum": 131207168,
+          "median": 133001216,
+          "maximum": 133402624
+        },
+        "peakHeapBytes": {
+          "minimum": 42170200,
+          "median": 43245872,
+          "maximum": 43840840
+        },
+        "outputBytes": {
+          "minimum": 9062795,
+          "median": 9062795,
+          "maximum": 9062795
+        }
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-async",
+        "repetitions": 3,
+        "durationMs": {
+          "minimum": 1405,
+          "median": 1560,
+          "maximum": 1831
+        },
+        "peakRssBytes": {
+          "minimum": 108498944,
+          "median": 108888064,
+          "maximum": 109203456
+        },
+        "peakHeapBytes": {
+          "minimum": 35920784,
+          "median": 37180168,
+          "maximum": 37212056
+        },
+        "outputBytes": {
+          "minimum": 9062795,
+          "median": 9062795,
+          "maximum": 9062795
+        }
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "protobi",
+        "repetitions": 3,
+        "durationMs": {
+          "minimum": 8758,
+          "median": 8845,
+          "maximum": 9471
+        },
+        "peakRssBytes": {
+          "minimum": 125607936,
+          "median": 126664704,
+          "maximum": 126730240
+        },
+        "peakHeapBytes": {
+          "minimum": 33358760,
+          "median": 33517464,
+          "maximum": 38553824
+        },
+        "outputBytes": {
+          "minimum": 9062761,
+          "median": 9062761,
+          "maximum": 9062761
+        }
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-legacy",
+        "repetitions": 3,
+        "durationMs": {
+          "minimum": 9205,
+          "median": 9317,
+          "maximum": 9349
+        },
+        "peakRssBytes": {
+          "minimum": 131813376,
+          "median": 131883008,
+          "maximum": 132726784
+        },
+        "peakHeapBytes": {
+          "minimum": 42220824,
+          "median": 42235248,
+          "maximum": 42662528
+        },
+        "outputBytes": {
+          "minimum": 9062795,
+          "median": 9062795,
+          "maximum": 9062796
+        }
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-async",
+        "repetitions": 3,
+        "durationMs": {
+          "minimum": 10313,
+          "median": 10523,
+          "maximum": 10583
+        },
+        "peakRssBytes": {
+          "minimum": 114544640,
+          "median": 116101120,
+          "maximum": 117223424
+        },
+        "peakHeapBytes": {
+          "minimum": 32657256,
+          "median": 35428424,
+          "maximum": 35514208
+        },
+        "outputBytes": {
+          "minimum": 9062795,
+          "median": 9062795,
+          "maximum": 9062795
+        }
+      },
+      {
+        "profile": "80k-slow-store",
+        "mode": "protobi",
+        "repetitions": 1,
+        "durationMs": {
+          "minimum": 33085,
+          "median": 33085,
+          "maximum": 33085
+        },
+        "peakRssBytes": {
+          "minimum": 225804288,
+          "median": 225804288,
+          "maximum": 225804288
+        },
+        "peakHeapBytes": {
+          "minimum": 42263616,
+          "median": 42263616,
+          "maximum": 42263616
+        },
+        "outputBytes": {
+          "minimum": 130480752,
+          "median": 130480752,
+          "maximum": 130480752
+        }
+      },
+      {
+        "profile": "80k-slow-store",
+        "mode": "current-legacy",
+        "repetitions": 1,
+        "durationMs": {
+          "minimum": 33859,
+          "median": 33859,
+          "maximum": 33859
+        },
+        "peakRssBytes": {
+          "minimum": 232951808,
+          "median": 232951808,
+          "maximum": 232951808
+        },
+        "peakHeapBytes": {
+          "minimum": 46298360,
+          "median": 46298360,
+          "maximum": 46298360
+        },
+        "outputBytes": {
+          "minimum": 130480808,
+          "median": 130480808,
+          "maximum": 130480808
+        }
+      },
+      {
+        "profile": "80k-slow-store",
+        "mode": "current-async",
+        "repetitions": 1,
+        "durationMs": {
+          "minimum": 33944,
+          "median": 33944,
+          "maximum": 33944
+        },
+        "peakRssBytes": {
+          "minimum": 126361600,
+          "median": 126361600,
+          "maximum": 126361600
+        },
+        "peakHeapBytes": {
+          "minimum": 50838120,
+          "median": 50838120,
+          "maximum": 50838120
+        },
+        "outputBytes": {
+          "minimum": 130480936,
+          "median": 130480936,
+          "maximum": 130480936
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "profile": "10k-fast",
+        "mode": "current-legacy",
+        "repetitions": 3,
+        "durationDifferencePercent": 13.12594840667678,
+        "sampledPeakRssDifferencePercent": 4.985612208606804
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-async",
+        "repetitions": 3,
+        "durationDifferencePercent": 18.361153262518968,
+        "sampledPeakRssDifferencePercent": -14.048304180542537
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-legacy",
+        "repetitions": 3,
+        "durationDifferencePercent": 5.336348219332954,
+        "sampledPeakRssDifferencePercent": 4.1197775190790376
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-async",
+        "repetitions": 3,
+        "durationDifferencePercent": 18.971170152628613,
+        "sampledPeakRssDifferencePercent": -8.339800801966113
+      },
+      {
+        "profile": "80k-slow-store",
+        "mode": "current-legacy",
+        "repetitions": 1,
+        "durationDifferencePercent": 2.339428744143879,
+        "sampledPeakRssDifferencePercent": 3.1653606152953095
+      },
+      {
+        "profile": "80k-slow-store",
+        "mode": "current-async",
+        "repetitions": 1,
+        "durationDifferencePercent": 2.5963427535136807,
+        "sampledPeakRssDifferencePercent": -44.039326657959656
+      }
+    ],
+    "runs": [
+      {
+        "profile": "10k-fast",
+        "mode": "protobi",
+        "repetition": 1,
+        "rows": 10000,
+        "durationMs": 1248,
+        "outputBytes": 9062761,
+        "peaks": {
+          "rss": 126685184,
+          "heapUsed": 33700224,
+          "external": 24492905,
+          "arrayBuffers": 21671182,
+          "bufferedXml": 64109,
+          "zipQueues": 14680064,
+          "destinationQueue": 67458,
+          "diskQueue": 16384,
+          "archiveReadable": 425984,
+          "archiveWritable": 0,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-protobi-r1.json"
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-legacy",
+        "repetition": 1,
+        "rows": 10000,
+        "durationMs": 1326,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 131207168,
+          "heapUsed": 43245872,
+          "external": 23968673,
+          "arrayBuffers": 21146950,
+          "bufferedXml": 64165,
+          "zipQueues": 14680064,
+          "destinationQueue": 67472,
+          "diskQueue": 16384,
+          "archiveReadable": 438967,
+          "archiveWritable": 0,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-current-legacy-r1.json"
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-async",
+        "repetition": 1,
+        "rows": 10000,
+        "durationMs": 1560,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 109203456,
+          "heapUsed": 37180168,
+          "external": 5835513,
+          "arrayBuffers": 3018174,
+          "sourceWritable": 1638,
+          "sourceReadable": 262144,
+          "batchBufferedBytes": 64165,
+          "bridgeWritable": 65536,
+          "bridgeReadable": 65536,
+          "archiveWritable": 0,
+          "archiveReadable": 0,
+          "zipWritable": 0,
+          "zipReadable": 0,
+          "destinationQueue": 31623,
+          "diskQueue": 16384,
+          "logicalTotal": 428822,
+          "uncommittedRows": 1,
+          "failureSubscribers": 1,
+          "trackedStreams": 3
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-current-async-r1.json"
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-legacy",
+        "repetition": 2,
+        "rows": 10000,
+        "durationMs": 1696,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 133001216,
+          "heapUsed": 42170200,
+          "external": 25673291,
+          "arrayBuffers": 22851568,
+          "bufferedXml": 64165,
+          "zipQueues": 14680064,
+          "destinationQueue": 67472,
+          "diskQueue": 16384,
+          "archiveReadable": 438967,
+          "archiveWritable": 0,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-current-legacy-r2.json"
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-async",
+        "repetition": 2,
+        "rows": 10000,
+        "durationMs": 1405,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 108498944,
+          "heapUsed": 37212056,
+          "external": 5689930,
+          "arrayBuffers": 2872591,
+          "sourceWritable": 1634,
+          "sourceReadable": 262144,
+          "batchBufferedBytes": 64165,
+          "bridgeWritable": 65536,
+          "bridgeReadable": 65536,
+          "archiveWritable": 0,
+          "archiveReadable": 0,
+          "zipWritable": 0,
+          "zipReadable": 0,
+          "destinationQueue": 31623,
+          "diskQueue": 16384,
+          "logicalTotal": 428159,
+          "uncommittedRows": 1,
+          "failureSubscribers": 1,
+          "trackedStreams": 3
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-current-async-r2.json"
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "protobi",
+        "repetition": 2,
+        "rows": 10000,
+        "durationMs": 1354,
+        "outputBytes": 9062761,
+        "peaks": {
+          "rss": 125829120,
+          "heapUsed": 32440312,
+          "external": 26786665,
+          "arrayBuffers": 23964942,
+          "bufferedXml": 64109,
+          "zipQueues": 14680064,
+          "destinationQueue": 67477,
+          "diskQueue": 16384,
+          "archiveReadable": 442368,
+          "archiveWritable": 0,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-protobi-r2.json"
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-async",
+        "repetition": 3,
+        "rows": 10000,
+        "durationMs": 1831,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 108888064,
+          "heapUsed": 35920784,
+          "external": 5826293,
+          "arrayBuffers": 3008954,
+          "sourceWritable": 1652,
+          "sourceReadable": 262144,
+          "batchBufferedBytes": 64165,
+          "bridgeWritable": 65536,
+          "bridgeReadable": 65536,
+          "archiveWritable": 0,
+          "archiveReadable": 0,
+          "zipWritable": 0,
+          "zipReadable": 0,
+          "destinationQueue": 31623,
+          "diskQueue": 16384,
+          "logicalTotal": 429017,
+          "uncommittedRows": 1,
+          "failureSubscribers": 1,
+          "trackedStreams": 3
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-current-async-r3.json"
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "protobi",
+        "repetition": 3,
+        "rows": 10000,
+        "durationMs": 1318,
+        "outputBytes": 9062761,
+        "peaks": {
+          "rss": 127721472,
+          "heapUsed": 33536656,
+          "external": 27442025,
+          "arrayBuffers": 24620302,
+          "bufferedXml": 64109,
+          "zipQueues": 14680064,
+          "destinationQueue": 67458,
+          "diskQueue": 16384,
+          "archiveReadable": 425984,
+          "archiveWritable": 0,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-protobi-r3.json"
+      },
+      {
+        "profile": "10k-fast",
+        "mode": "current-legacy",
+        "repetition": 3,
+        "rows": 10000,
+        "durationMs": 1491,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 133402624,
+          "heapUsed": 43840840,
+          "external": 25476683,
+          "arrayBuffers": 22654960,
+          "bufferedXml": 64165,
+          "zipQueues": 14680064,
+          "destinationQueue": 67472,
+          "diskQueue": 16384,
+          "archiveReadable": 438967,
+          "archiveWritable": 0,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-fast-current-legacy-r3.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "protobi",
+        "repetition": 1,
+        "rows": 10000,
+        "durationMs": 9471,
+        "outputBytes": 9062761,
+        "peaks": {
+          "rss": 126664704,
+          "heapUsed": 33517464,
+          "external": 25869161,
+          "arrayBuffers": 23047438,
+          "bufferedXml": 64109,
+          "zipQueues": 14680064,
+          "destinationQueue": 65549,
+          "diskQueue": 16384,
+          "archiveReadable": 1655222,
+          "archiveWritable": 1048576,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-protobi-r1.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-legacy",
+        "repetition": 1,
+        "rows": 10000,
+        "durationMs": 9349,
+        "outputBytes": 9062796,
+        "peaks": {
+          "rss": 131813376,
+          "heapUsed": 42220824,
+          "external": 25082787,
+          "arrayBuffers": 22261064,
+          "bufferedXml": 64165,
+          "zipQueues": 14680064,
+          "destinationQueue": 65553,
+          "diskQueue": 16384,
+          "archiveReadable": 1262041,
+          "archiveWritable": 1062223,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-current-legacy-r1.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-async",
+        "repetition": 1,
+        "rows": 10000,
+        "durationMs": 10523,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 117223424,
+          "heapUsed": 35514208,
+          "external": 15327229,
+          "arrayBuffers": 12509890,
+          "sourceWritable": 1648,
+          "sourceReadable": 262144,
+          "batchBufferedBytes": 64165,
+          "bridgeWritable": 65536,
+          "bridgeReadable": 65536,
+          "archiveWritable": 1063169,
+          "archiveReadable": 1329493,
+          "zipWritable": 1053549,
+          "zipReadable": 1048576,
+          "destinationQueue": 65564,
+          "diskQueue": 16384,
+          "logicalTotal": 3792156,
+          "uncommittedRows": 1,
+          "failureSubscribers": 4,
+          "trackedStreams": 3
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-current-async-r1.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-legacy",
+        "repetition": 2,
+        "rows": 10000,
+        "durationMs": 9317,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 131883008,
+          "heapUsed": 42235248,
+          "external": 24886181,
+          "arrayBuffers": 22064458,
+          "bufferedXml": 64165,
+          "zipQueues": 14680064,
+          "destinationQueue": 65557,
+          "diskQueue": 16384,
+          "archiveReadable": 1393112,
+          "archiveWritable": 1048576,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-current-legacy-r2.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-async",
+        "repetition": 2,
+        "rows": 10000,
+        "durationMs": 10583,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 116101120,
+          "heapUsed": 35428424,
+          "external": 15130653,
+          "arrayBuffers": 12313314,
+          "sourceWritable": 1675,
+          "sourceReadable": 262144,
+          "batchBufferedBytes": 64165,
+          "bridgeWritable": 65536,
+          "bridgeReadable": 65536,
+          "archiveWritable": 1055027,
+          "archiveReadable": 1526101,
+          "zipWritable": 1048576,
+          "zipReadable": 1057213,
+          "destinationQueue": 65564,
+          "diskQueue": 16384,
+          "logicalTotal": 3827144,
+          "uncommittedRows": 1,
+          "failureSubscribers": 4,
+          "trackedStreams": 3
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-current-async-r2.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "protobi",
+        "repetition": 2,
+        "rows": 10000,
+        "durationMs": 8758,
+        "outputBytes": 9062761,
+        "peaks": {
+          "rss": 126730240,
+          "heapUsed": 38553824,
+          "external": 26000281,
+          "arrayBuffers": 21409038,
+          "bufferedXml": 64109,
+          "zipQueues": 14680064,
+          "destinationQueue": 65549,
+          "diskQueue": 16384,
+          "archiveReadable": 1720758,
+          "archiveWritable": 991288,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-protobi-r2.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-async",
+        "repetition": 3,
+        "rows": 10000,
+        "durationMs": 10313,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 114544640,
+          "heapUsed": 32657256,
+          "external": 14880040,
+          "arrayBuffers": 12062701,
+          "sourceWritable": 1641,
+          "sourceReadable": 262144,
+          "batchBufferedBytes": 64165,
+          "bridgeWritable": 65536,
+          "bridgeReadable": 65536,
+          "archiveWritable": 1022763,
+          "archiveReadable": 1591637,
+          "zipWritable": 1048576,
+          "zipReadable": 1057213,
+          "destinationQueue": 65564,
+          "diskQueue": 16384,
+          "logicalTotal": 3890854,
+          "uncommittedRows": 1,
+          "failureSubscribers": 4,
+          "trackedStreams": 3
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-current-async-r3.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "protobi",
+        "repetition": 3,
+        "rows": 10000,
+        "durationMs": 8845,
+        "outputBytes": 9062761,
+        "peaks": {
+          "rss": 125607936,
+          "heapUsed": 33358760,
+          "external": 26196843,
+          "arrayBuffers": 23375120,
+          "bufferedXml": 64109,
+          "zipQueues": 14680064,
+          "destinationQueue": 65549,
+          "diskQueue": 15022,
+          "archiveReadable": 1851830,
+          "archiveWritable": 917909,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-protobi-r3.json"
+      },
+      {
+        "profile": "10k-slow",
+        "mode": "current-legacy",
+        "repetition": 3,
+        "rows": 10000,
+        "durationMs": 9205,
+        "outputBytes": 9062795,
+        "peaks": {
+          "rss": 132726784,
+          "heapUsed": 42662528,
+          "external": 25344931,
+          "arrayBuffers": 22523208,
+          "bufferedXml": 64165,
+          "zipQueues": 14680064,
+          "destinationQueue": 65557,
+          "diskQueue": 16384,
+          "archiveReadable": 1655256,
+          "archiveWritable": 933888,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 10000,
+          "readerRows": 10000,
+          "lastAddress": "L10000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-main/10k-slow-current-legacy-r3.json"
+      },
+      {
+        "profile": "80k-slow-store",
+        "mode": "protobi",
+        "repetition": 1,
+        "rows": 80000,
+        "durationMs": 33085,
+        "outputBytes": 130480752,
+        "peaks": {
+          "rss": 225804288,
+          "heapUsed": 42263616,
+          "external": 116622746,
+          "arrayBuffers": 113805407,
+          "bufferedXml": 65432,
+          "zipQueues": 108511188,
+          "destinationQueue": 74224,
+          "diskQueue": 65536,
+          "archiveReadable": 1048576,
+          "archiveWritable": 1048576,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 80000,
+          "readerRows": 80000,
+          "lastAddress": "L80000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-large/80k-slow-store-protobi-r1.json"
+      },
+      {
+        "profile": "80k-slow-store",
+        "mode": "current-legacy",
+        "repetition": 1,
+        "rows": 80000,
+        "durationMs": 33859,
+        "outputBytes": 130480808,
+        "peaks": {
+          "rss": 232951808,
+          "heapUsed": 46298360,
+          "external": 116360658,
+          "arrayBuffers": 113543319,
+          "bufferedXml": 65488,
+          "zipQueues": 108511244,
+          "destinationQueue": 74224,
+          "diskQueue": 65536,
+          "archiveReadable": 1048576,
+          "archiveWritable": 1048576,
+          "uncommittedRows": 0
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 80000,
+          "readerRows": 80000,
+          "lastAddress": "L80000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-large/80k-slow-store-current-legacy-r1.json"
+      },
+      {
+        "profile": "80k-slow-store",
+        "mode": "current-async",
+        "repetition": 1,
+        "rows": 80000,
+        "durationMs": 33944,
+        "outputBytes": 130480936,
+        "peaks": {
+          "rss": 126361600,
+          "heapUsed": 50838120,
+          "external": 10357088,
+          "arrayBuffers": 7539749,
+          "sourceWritable": 1716,
+          "sourceReadable": 262144,
+          "batchBufferedBytes": 65488,
+          "bridgeWritable": 65536,
+          "bridgeReadable": 65536,
+          "archiveWritable": 1048576,
+          "archiveReadable": 1048576,
+          "zipWritable": 1048576,
+          "zipReadable": 1048576,
+          "destinationQueue": 65590,
+          "diskQueue": 65536,
+          "logicalTotal": 4648305,
+          "uncommittedRows": 1,
+          "failureSubscribers": 4,
+          "trackedStreams": 3
+        },
+        "validation": {
+          "zipEntries": 9,
+          "allEntryCrcsValid": true,
+          "xmlRows": 80000,
+          "readerRows": 80000,
+          "lastAddress": "L80000",
+          "lastValueMatches": true,
+          "independentXlsxApplication": "not run; ZIP + SAX validation is independent of ExcelJS"
+        },
+        "report": ".baseline/comparison-20261118-large/80k-slow-store-current-async-r1.json"
+      }
+    ]
+  },
+  "limitations": [
+    "Local Node/Windows measurements; other Node versions, platforms and Excel application opening are not rerun here.",
+    "Volume checks validate all ZIP CRCs, XML row count, last cell and streaming reader count; not every cell at volume.",
+    "Shared strings and styles with unbounded cardinality are outside a constant-memory guarantee.",
+    "Functional comparison uses explicit views for strict parity and tests the intended default sheetView change separately.",
+    "Legacy synchronous API does not acquire async backpressure or lifecycle guarantees."
+  ]
+}

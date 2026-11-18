@@ -525,4 +525,18 @@ const expectations = [
 
 describe('CellXform', () => {
   testXformHelper(expectations);
+
+  testXformHelper([
+    {title: 'Empty string value element', xml: '<c r="A1" t="str"><v/></c>'},
+    {title: 'Empty paired string value element', xml: '<c r="A1" t="str"><v></v></c>'},
+    {title: 'Empty inline text', xml: '<c r="A1" t="inlineStr"><is><t/></is></c>'},
+    {title: 'Empty inline string payload', xml: '<c r="A1" t="inlineStr"><is/></c>'},
+    {title: 'Whitespace string value', xml: '<c r="A1" t="str"><v>  \n </v></c>', value: '  \n '},
+  ].map(testCase => ({
+    title: testCase.title,
+    create() { return new CellXform(); },
+    xml: testCase.xml,
+    parsedModel: {address: 'A1', type: Enums.ValueType.String, value: testCase.value || ''},
+    tests: ['parse'],
+  })));
 });

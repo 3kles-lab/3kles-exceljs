@@ -186,6 +186,7 @@ class WorkbookReader extends EventEmitter {
     }
 
     let text = null;
+    let inText = false;
     let richText = [];
     let index = 0;
     let font = null;
@@ -243,7 +244,8 @@ class WorkbookReader extends EventEmitter {
             case 'strike':
               break;
             case 't':
-              text = null;
+              text = '';
+              inText = true;
               break;
             case 'u':
               font = font || {};
@@ -255,10 +257,13 @@ class WorkbookReader extends EventEmitter {
               break;
           }
         } else if (eventType === 'text') {
-          text = text ? text + value : value;
+          if (inText) text += value;
         } else if (eventType === 'closetag') {
           const node = value;
           switch (node.name) {
+            case 't':
+              inText = false;
+              break;
             case 'r':
               richText.push({
                 font,

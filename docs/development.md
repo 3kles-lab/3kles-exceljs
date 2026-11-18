@@ -74,6 +74,51 @@ inputs, Node.js version, ZIP options, and hardware. Record heap, RSS, native
 memory, and sampled peaks separately. Check CRC, row count, final value, and
 styles before comparing performance.
 
+### Comparison with Protobi
+
+```sh
+npm run test:comparison
+npm run test:comparison -- --functional-only
+npm run test:comparison -- --profiles 80k-slow-store --repeats 1
+```
+
+The comparison extracts the pinned `@protobi/exceljs@4.4.0-protobi.10` archive
+after checking its SHA-256. It reuses the cached archive under `.baseline/`
+or downloads that exact npm release. Both libraries resolve the same installed
+dependencies. The command requires `tar` on PATH and never changes dependencies.
+Functional checks compare document, CSV, legacy streaming and async streaming
+outputs, cross-read the workbooks, inspect ZIP/XML and exercise stream failures.
+Expected fixes and inherited defects are reported separately from regressions.
+
+The default performance profiles write 10,000 rows to a fast and a delayed
+destination, with three repetitions for Protobi, current legacy and current
+async writers. Each run uses a fresh process without the TypeScript compiler.
+Modes rotate between repetitions. `--profiles` also accepts `80k-slow-store`;
+`--repeats` controls repetitions. Keep other suites and benchmarks stopped
+during measurements. Results include raw observations, ranges and medians;
+timing differences do not change the functional exit status.
+
+Every invocation creates a new `.baseline/comparison-*` evidence directory.
+Use `--report-dir .baseline/my-new-comparison` to choose its location. Existing
+evidence is never overwritten. `summary.json` links individual results and logs.
+Unexpected output differences and regressions produce a failing exit code.
+This command does not rerun `npm test`; run the full suite separately.
+Producer checks and both reader results are recorded separately. The current
+reader must pass every valid payload. An unchanged defect in the historical
+reader remains visible without being mistaken for a defect in the current
+reader. Any current shared failure or regression fails the command.
+Use `--previous-module .baseline/my-frozen-package` with
+`--modes protobi,previous-legacy,current-legacy,previous-async,current-async`
+to compare a preserved package with the optimized runtime in the same session.
+The preserved package must contain its `package.json` and complete `dist/`
+tree and resolve the same dependencies. Its hashes are recorded in the report.
+Streaming ZIP output now defaults to 64 KiB zlib output blocks; explicit
+`zip.zlib.chunkSize` values and compression levels remain honored. Reports
+record effective ZIP options and destination write counts.
+See the [initial comparison](comparison-protobi-2026-11-18.md) and
+[corrections and optimization](comparison-protobi-fixes-2026-11-18.md) for
+executed results, memory measurements and limitations.
+
 ## Conventions
 
 Keep regression fixtures close to the affected tests. For an XLSX

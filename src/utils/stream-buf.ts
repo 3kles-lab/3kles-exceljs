@@ -214,7 +214,7 @@ utils.inherits(StreamBuf, Stream.Duplex, {
     return buf;
   },
 
-  async _pipe(chunk?: any) {
+  _pipe(chunk?: any) {
     const write = function(pipe?: any) {
       return new Promise<any>(resolve => {
         pipe.write(chunk.toBuffer(), () => {
@@ -222,7 +222,7 @@ utils.inherits(StreamBuf, Stream.Duplex, {
         });
       });
     };
-    await Promise.all(this.pipes.map(write));
+    return Promise.all(this.pipes.map(write)).then(utils.nop);
   },
   _writeToBuffers(chunk?: any) {
     let inPos = 0;
@@ -235,59 +235,63 @@ utils.inherits(StreamBuf, Stream.Duplex, {
       inPos += buffer.write(chunk, inPos, inLen - inPos);
     }
   },
-  async _write(chunk?: any, encoding?: any, callback?: any) {
+  _write(chunk?: any, encoding?: any, callback?: any) {
     // Internal method required by Duplex interface
     // Delegate to public write method which handles the callback
-    try {
-      await this.write(chunk, encoding, callback);
-    } catch (err) {
-      callback(err);
-    }
+    return this.write(chunk, encoding, callback).catch(callback);
   },
-  async write(data?: any, encoding?: any, callback?: any) {
-    if (encoding instanceof Function) {
-      callback = encoding;
-      encoding = 'utf8';
-    }
-    callback = callback || utils.nop;
+  write(data?: any, encoding?: any, callback?: any) {
+    // Most row writes only fill the current batch. Keep the Promise contract
+    // without creating an ES2015 async generator for every accepted row.
+    try {
+      if (encoding instanceof Function) {
+        callback = encoding;
+        encoding = 'utf8';
+      }
+      callback = callback || utils.nop;
 
-    // encapsulate data into a chunk
-    let chunk;
-    if (data instanceof StringBuf) {
-      chunk = new StringBufChunk(data);
-    } else if (data instanceof Buffer) {
-      chunk = new BufferChunk(data);
-    } else if (typeof data === 'string' || data instanceof String || data instanceof ArrayBuffer) {
-      chunk = new StringChunk(data, encoding);
-    } else {
-      throw new Error('Chunk must be one of type String, Buffer or StringBuf.');
-    }
-
-    // now, do something with the chunk
-    if (this.pipes.length) {
-      if (this.batch) {
-        this._writeToBuffers(chunk);
-        while (!this.corked && this.buffers.length > 1) {
-          this._pipe(this.buffers.shift());
-        }
-      } else if (!this.corked) {
-        await this._pipe(chunk);
-        callback();
+      // encapsulate data into a chunk
+      let chunk;
+      if (data instanceof StringBuf) {
+        chunk = new StringBufChunk(data);
+      } else if (data instanceof Buffer) {
+        chunk = new BufferChunk(data);
+      } else if (typeof data === 'string' || data instanceof String || data instanceof ArrayBuffer) {
+        chunk = new StringChunk(data, encoding);
       } else {
+        throw new Error('Chunk must be one of type String, Buffer or StringBuf.');
+      }
+
+      // now, do something with the chunk
+      if (this.pipes.length) {
+        if (this.batch) {
+          this._writeToBuffers(chunk);
+          while (!this.corked && this.buffers.length > 1) {
+            this._pipe(this.buffers.shift());
+          }
+        } else if (!this.corked) {
+          return this._pipe(chunk).then(() => {
+            callback();
+            return true;
+          });
+        } else {
+          this._writeToBuffers(chunk);
+          process.nextTick(callback);
+        }
+      } else {
+        if (!this.paused) {
+          this.emit('data', chunk.toBuffer());
+        }
+
         this._writeToBuffers(chunk);
+        this.emit('readable');
         process.nextTick(callback);
       }
-    } else {
-      if (!this.paused) {
-        this.emit('data', chunk.toBuffer());
-      }
 
-      this._writeToBuffers(chunk);
-      this.emit('readable');
-      process.nextTick(callback);
+      return Promise.resolve(true);
+    } catch (error) {
+      return Promise.reject(error);
     }
-
-    return true;
   },
   cork() {
     this.corked = true;

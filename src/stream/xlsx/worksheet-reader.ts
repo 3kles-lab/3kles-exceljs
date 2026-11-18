@@ -218,9 +218,16 @@ class WorksheetReader extends EventEmitter {
                 }
                 break;
               case 'is':
+                if (c) {
+                  c.v = {text: ''};
+                  current = null;
+                }
+                break;
               case 't':
                 if (c) {
-                  current = c.v = {text: ''};
+                  // Inline rich-text runs form one cell string. An empty
+                  // final run must not erase text read from earlier runs.
+                  current = c.v || (c.v = {text: ''});
                 }
                 break;
               case 'mergeCell':
@@ -271,6 +278,14 @@ class WorksheetReader extends EventEmitter {
                 break;
               case 'sheetData':
                 inRows = false;
+                break;
+
+              case 'f':
+              case 'v':
+              case 't':
+              case 'is':
+                // Formatting whitespace outside a value is not cell text.
+                current = null;
                 break;
 
               case 'row':

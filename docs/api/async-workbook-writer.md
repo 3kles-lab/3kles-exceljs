@@ -52,8 +52,11 @@ Exactement une destination explicite est obligatoire :
 Pas de sortie mémoire implicite. Un Writable qui conserve lui-même tout le
 fichier peut être utilisé, mais sa mémoire proportionnelle à la sortie est
 hors garantie. Les options `useStyles` (défaut false), `useSharedStrings`
-(défaut false) et `zip` gardent leur sens existant ; compression/encodage/IDs
-et réglages ZIP ne changent pas par défaut. Aucun bouton public de réglage
+(défaut false) et `zip` gardent leur sens existant ; mode/niveau de compression,
+encodage et IDs sont conservés. Les blocs de sortie zlib utilisent désormais
+64 Kio par défaut pour réduire les appels au sink ; un `zip.zlib.chunkSize`
+explicite est respecté. Cette allocation constante ne modifie pas les limites
+des queues et fragments du transport. Aucun bouton public de réglage
 des queues ou de limite de taille de ligne n'est ajouté dans cette version.
 
 `signal?:AbortSignalLike` est facultatif ; interface structurelle sans dépendre

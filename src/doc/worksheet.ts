@@ -1004,21 +1004,6 @@ Please leave feedback at https://github.com/exceljs/exceljs/discussions/2575`
     this._media = value.media.map(medium => new Image(this, medium));
     this.sheetProtection = value.sheetProtection;
     this.tables = value.tables.reduce((tables, table) => {
-      // Fix the table data structure for Excel compatibility
-      if (table.tableRef && !table.ref) {
-        table.ref = table.tableRef; // Map tableRef to ref
-      }
-      // Add empty rows array if missing (Excel tables don't include row data in the table definition)
-      if (!table.rows) {
-        table.rows = [];
-      }
-      // Fix headerRow detection - if columns have names, there should be a header row
-      if (!table.headerRow && table.columns && table.columns.length > 0) {
-        const hasColumnNames = table.columns.some(col => col.name && col.name.length > 0);
-        if (hasColumnNames) {
-          table.headerRow = true;
-        }
-      }
       // Enable filter buttons on columns when table has autoFilterRef
       if (table.autoFilterRef && table.columns) {
         for (const column of table.columns) {
@@ -1028,8 +1013,11 @@ Please leave feedback at https://github.com/exceljs/exceljs/discussions/2575`
           }
         }
       }
-      const t = new Table(this, table);
+      // The constructor with a model creates a new table and writes its cells.
+      // Imported cells must instead remain the source of their existing data.
+      const t = new Table(this);
       t.model = table;
+      t.load(this);
       tables[table.name] = t;
 
       return tables;

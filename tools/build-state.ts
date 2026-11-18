@@ -55,7 +55,7 @@ export function verifyRuntimeBuild(root: string = repositoryRoot()): void {
   }
 }
 function inputs(root: string): string[] {
-  const paths = ['src', 'benchmarks', 'tools/qualification', 'docs/migration', 'docs/adr', 'docs/api', 'docs/contracts']
+  const paths = ['src', 'benchmarks', 'tools/qualification', 'tools/comparison', 'docs/migration', 'docs/adr', 'docs/api', 'docs/contracts']
     .reduce((all: string[], dir) => all.concat(filesUnder(path.join(root, dir))), []);
   return paths.concat(['index.d.ts', 'index.ts', 'excel.ts', 'README.md', 'NOTICE.md', 'CHANGELOG.md',
     'LICENSE', 'docs/development.md', 'docs/webpack-build.md', 'docs/typescript-migration.md',

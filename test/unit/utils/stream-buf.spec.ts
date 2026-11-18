@@ -59,4 +59,44 @@ describe('StreamBuf', () => {
       );
     }
   });
+
+  it('keeps rejected writes asynchronous and remains usable afterwards', async () => {
+    const stream = new StreamBuf();
+    let rejected;
+    expect(() => { rejected = stream.write({invalid: true}); }).not.to.throw();
+    try {
+      await rejected;
+      expect.fail('unsupported chunks must reject');
+    } catch (error) {
+      expect(error.message).to.equal('Chunk must be one of type String, Buffer or StringBuf.');
+    }
+    expect(await stream.write('after rejection')).to.equal(true);
+    expect(stream.read().toString()).to.equal('after rejection');
+  });
+
+  it('waits for every destination before resolving an unbatched write', async () => {
+    const stream = new StreamBuf();
+    const callbacks = [];
+    const received = [];
+    for (let destination = 0; destination < 2; destination++) {
+      stream.pipe({write(bytes, callback) {
+        received.push(bytes.toString());
+        callbacks.push(callback);
+      }});
+    }
+    let completed = false;
+    let callbackCalls = 0;
+    const pending = stream.write('piped', () => { callbackCalls++; }).then(value => {
+      completed = true;
+      return value;
+    });
+    callbacks[0]();
+    await Promise.resolve();
+    expect(completed).to.equal(false);
+    expect(callbackCalls).to.equal(0);
+    callbacks[1]();
+    expect(await pending).to.equal(true);
+    expect(callbackCalls).to.equal(1);
+    expect(received).to.deep.equal(['piped', 'piped']);
+  });
 });
