@@ -3,14 +3,17 @@
 ## Outillage courant — Webpack
 
 Le [nettoyage/build Webpack](webpack-build.md) remplace l'ancien build de phaseE.
-Aucun JS/map n'est produit à côté des sources. Les chemins lib/** et excel.js
-sont présents dans le paquet préparé dist/package, et non dans le worktree.
+Aucun JS/map n'est produit à côté des sources TypeScript. Depuis
+[ADR0005](adr/0005-root-package-publication.md), le build génère les chemins
+`lib/**` et `excel.js` à la racine pour publier directement depuis celle-ci.
+Ces sorties ignorées par Git sont présentes dans le paquet installé.
 Les352 chemins JavaScript historiques et l'identité des constructeurs dans le
 paquet sont vérifiés. Le contrat public index.d.ts est inchangé.
 Les accesseurs columns du writer async utilisent un dispatch explicite du
 receiver pour préserver leur fonctionnement après transpilation ES5.
-Le nouveau paquet passe CommonJS, TypeScript strict ES2015, natif/ES5,
-styles/hauteur/CSV, erreurs, rollback et deux bundles navigateur.
+Les résultats CommonJS, TypeScript strict ES2015, natif/ES5,
+styles/hauteur/CSV, erreurs, rollback et navigateur ci-dessous décrivent les
+campagnes historiques ; la nouvelle disposition doit être qualifiée séparément.
 
 ## Complément E — src et build dist par défaut
 

@@ -20,17 +20,19 @@ test/config/          Shared test setup
 test/utils/           Test helpers
 test/manual/          Manual tests, legacy demos, and regression scripts
 benchmarks/           Reader and streaming measurements
-tools/                Build, staging, and package verification
+tools/                Build and package verification
 tools/qualification/  Contract, style, and Excel diagnostics
 docs/                 Development and consumer guides
 dist/                 Native, ES5, and browser distributions
-dist/package/         Installable package layout
+lib/                  Generated historical compatibility entries
+excel.js              Generated historical root entry
 build/                Compiled workers and temporary outputs
 ```
 
-Keep fixtures with their tests, and place generated JavaScript and source maps
-in `dist/` or `build/`. Packaging generates the `lib/**` and `excel.js`
-compatibility entries in `dist/package/`.
+Keep fixtures with their tests. Runtime JavaScript and source maps go in
+`dist/`, and workers go in `build/`. `build:compatibility` generates `lib/**`
+and `excel.js` at the root for historical imports. These build outputs are
+ignored by Git and removed by the clean command. Keep authored code in `src/`.
 
 ## Commands
 
@@ -43,7 +45,7 @@ npm run test:package -- --browser
 ```
 
 The build checks TypeScript, compiles the distributions and workers, and
-stages the package. `npm test` runs the native suite followed by the ES5 suite.
+generates the compatibility entries. `npm test` runs the native suite followed by the ES5 suite.
 `test:native` rebuilds the package and runs the unit, integration, end-to-end,
 TypeScript, browser, and distribution tests. `test:all` aliases `npm test`.
 
@@ -51,7 +53,9 @@ TypeScript, browser, and distribution tests. `test:all` aliases `npm test`.
 projects. It generates a unique report prefix by default. A manually specified
 prefix must begin with `webpack-` or `phase-e-` and be unused.
 `package:dry-run` inspects the package and `package:pack` creates a local
-tarball. [Packaging and isolated installation](migration/package-rollout.md).
+tarball. Both package from the repository root. After a build, the standard
+`npm pack` and `npm publish` commands also work there without a compiler in
+the publishing job. [Packaging and isolated installation](migration/package-rollout.md).
 
 ## Benchmarks and diagnostics
 

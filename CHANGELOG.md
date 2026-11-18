@@ -4,8 +4,8 @@
 
 ### Added
 
-- Webpack/ts-loader builds, direct TypeScript test execution and a compatible
-  package stage under dist/package. Runtime CommonJS modules remain external
+- Webpack/ts-loader builds, direct TypeScript test execution and root npm
+  packaging with generated lib/excel.js compatibility entries. Runtime CommonJS modules remain external
   to each other so native constructor identity and historical imports survive.
 
 - Source organization under src with domain barrels and adjacent interfaces,
@@ -30,6 +30,10 @@
 
 ### Fixed
 
+- Publish directly from the repository root, as in 3kles-corebe. The build
+  prepares all distribution files before publication, and the CI exports
+  compatibility entries without requiring ts-node in publish jobs.
+
 - Preserve imported table data, totals, header settings and editable ranges
   without overwriting worksheet cells during XLSX loading.
 - Preserve explicit empty strings in document and streaming readers, including
@@ -40,7 +44,8 @@
 
 - Group automated and manual tests under test, measurements under benchmarks,
   and focused diagnostics under tools/qualification. Keep generated output
-  under dist/build and ordinary development conventions in docs/development.md.
+  under dist/build, with root lib/excel.js compatibility entries, and ordinary
+  development conventions in docs/development.md.
 
 - Remove generated JavaScript/maps from source, test and tool directories.
   TypeScript defaults to noEmit for checks; benchmark workers alone compile

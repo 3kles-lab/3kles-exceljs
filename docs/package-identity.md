@@ -1,10 +1,26 @@
 # Identité du package 3KLES — 18 novembre 2026
 
+## Packaging courant
+
+Depuis [ADR0005](adr/0005-root-package-publication.md), le build et la publication
+suivent le modèle de `3kles-corebe` : `dist/` contient le runtime, et
+`build:compatibility` génère `lib/**` et `excel.js` à la racine. Les sorties
+sont ignorées par Git. `npm pack` et `npm publish` utilisent cette racine et
+le manifest du dépôt, sans garde `prepack` ni compilation pendant la publication.
+La CI transmet les distributions et adaptateurs depuis le job de build.
+Le nom et la version courants sont ceux du `package.json` racine.
+
+Les sections suivantes sont le compte rendu de la campagne précédente, avec
+ses métadonnées, scripts et résultats d'alors. Elles ne constituent pas une
+qualification du nouveau packaging depuis la racine.
+
+## Campagne d'identité précédente
+
 Alignement terminé dans le périmètre Windows vérifié. Branche `chore/3kles-package-identity`, base `46db092b8a08a498c008f98f69404bb97c9985c2`, worktree non commité. Aucun package publié.
 
-## Métadonnées et choix
+## Métadonnées et choix de la campagne
 
-| Champ | Valeur courante |
+| Champ | Valeur qualifiée lors de la campagne |
 | --- | --- |
 | Nom | `@3kles/3kles-exceljs` |
 | Version | `4.4.0-3kles.0` — préversion locale non publiée |
@@ -18,7 +34,7 @@ Le scope et l’auteur reprennent les conventions observées dans `3kles-corebe`
 
 Les métadonnées de financement et l’ancienne annonce `engines >=8.3.0` sont retirées. Cela ne constitue pas une nouvelle qualification des anciens Node. Le registre et les remotes n’ont pas été modifiés. Le lockfile est synchronisé pour le nouveau nom/version ; ses 577 entrées de dépendances restent strictement identiques.
 
-## Scripts
+## Scripts de la campagne
 
 `build` organise nettoyage, contrôle TypeScript, compilation runtime Webpack, workers puis staging. `npm test` exécute désormais natif et ES5 ; `test:native` couvre aussi TypeScript, navigateur et distribution. `test:all` reste un alias compatible. Les synonymes `build:typescript`, `clean-build`, `test:full`, `test:jasmine` et `install-build` sont retirés.
 

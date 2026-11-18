@@ -6,7 +6,7 @@ n'est exécuté par ce document. Ne pas supprimer de modifications humaines ou
 utiliser `git reset --hard` pour réaliser ce plan.
 
 Les sources restent en TypeScript ES2015 (ES6). Le build Webpack utilise `dist/`
-par défaut ; `dist/package/` prépare les chemins distribués compatibles. Un
+par défaut et génère `lib/**` et `excel.js` à la racine pour la compatibilité. Un
 rollback de consommateur installe l'artefact précédent déjà construit : il ne
 recompile pas les sources actuelles pour tenter de reconstituer cet artefact.
 
@@ -163,8 +163,8 @@ styles et budgets doivent aussi satisfaire les contrôles de la release.
 
 ## Portée du test automatisé de rollback
 
-Depuis le dépôt, la qualification utilise `dist/package/` pour vérifier le
-contenu, produire l'archive et tester son installation.
+Depuis le dépôt, la qualification utilise la racine pour vérifier le contenu,
+produire l'archive et tester son installation.
 
 ```sh
 npm run test:package -- --browser
@@ -182,7 +182,7 @@ récupère depuis npm `@protobi/exceljs@4.4.0-protobi.10` et vérifie le SHA256
 de l'archive avant de l'utiliser. Pour chaque consommateur, il effectue les
 contrôles suivants.
 
-- installe les dépendances de production avec `--omit=dev --ignore-scripts`, sans compilateur requis au runtime ;
+- installe les dépendances de production avec `--omit=dev`, sans compilateur requis au runtime ; le candidat et son alias utilisent les scripts npm standard, tandis que la référence historique conserve `--ignore-scripts` ;
 - exécute le consommateur CommonJS hors dépôt, avec `NODE_PATH` vide et `--no-global-search-paths` ;
 - conserve le lockfile de production et l'arbre des dépendances ;
 - installe ensuite localement les versions exactes de TypeScript et des types Node du harnais, compile en strict ES2015 et exécute le consommateur typé ;
@@ -245,7 +245,7 @@ une tarball approuvée en place.
 
 Les guides sont inclus dans le paquet : les modifier après qualification change
 le candidat à installer. Conserver les résultats et empreintes finales dans les
-rapports externes à la tarball, et reconstruire/stager puis requalifier si un
+rapports externes à la tarball, et reconstruire puis requalifier si un
 guide distribué est modifié.
 
 Le [plan d'installation](package-rollout.md) décrit l'identification des artefacts

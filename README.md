@@ -20,11 +20,11 @@ npm test
 npm run check:generated
 ```
 
-The build checks TypeScript, compiles the distributions with Webpack, and
-prepares the installable layout in `dist/package/`. Generated JavaScript and
-source maps live in `dist/` and `build/`, which also holds the compiled tool
-and benchmark workers. The staged package provides the historical entry
-points `lib/**` and `excel.js`.
+The build checks TypeScript and compiles the distributions with Webpack into
+`dist/`. Compiled tool and benchmark workers live in `build/`. The build also
+generates the historical `lib/**` and `excel.js` compatibility entries at the
+repository root. These generated files are ignored by Git; authored sources
+remain under `src/`.
 
 `npm test` runs the native and ES5 suites. `npm run test:native` rebuilds and
 runs the unit, integration, end-to-end, TypeScript, browser, and distribution
@@ -43,10 +43,13 @@ npm run package:pack
 npm run test:package -- --browser
 ```
 
-These commands package the contents of `dist/package/`. The qualification
-command installs the resulting tarball into isolated test projects and can
-also verify the browser bundles. The package's Node, TypeScript, and browser
-entry points are all under `dist/`.
+These commands package the repository root. After `npm run build`, direct
+`npm pack` and `npm publish` also use the root, as in `3kles-corebe`. The
+manifest's `files` list selects the distribution contents; publication requires
+no TypeScript compiler or build lifecycle hook. The qualification command
+installs the resulting tarball into isolated test projects and can also verify
+the browser bundles. The package's Node, TypeScript, and browser entry points
+are all under `dist/`.
 [Installation and migration](docs/migration/package-rollout.md).
 
 ## Streaming API

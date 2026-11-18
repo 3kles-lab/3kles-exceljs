@@ -14,10 +14,12 @@ describe('TypeScript source layout', () => {
     for (const domain of ['doc', 'csv', 'stream', 'xlsx', 'utils']) {
       assert(exists(`src/${domain}`), `Missing source domain ${domain}`);
     }
-    assert(!exists('lib'), 'Historical facades belong to the staged package, not the source workspace');
+    assert(exists('lib/exceljs.nodejs.js'), 'The root package must contain generated compatibility facades');
+    assert(exists('excel.js'), 'The root package must contain the historical entry point');
+    assert(!exists('dist/package'), 'The root package must not contain a nested package layout');
   });
 
-  it('preserves native exports and historical imports inside the staged package', () => {
+  it('preserves native exports and historical imports in the root package', () => {
     const document = require('../../../dist/doc/index.doc');
     const streaming = require('../../../dist/stream/xlsx/index.xlsx');
     const native = require('../../../dist/index');
@@ -29,14 +31,13 @@ describe('TypeScript source layout', () => {
     assert.strictEqual(streaming.WorkbookReader, native.stream.xlsx.WorkbookReader);
     assert.strictEqual(Object.prototype.hasOwnProperty.call(native, 'default'), false);
 
-    const staged = path.join(root, 'dist/package');
-    const publicApi = require(staged);
-    assert.strictEqual(publicApi, require(path.join(staged, 'dist/index')));
-    assert.strictEqual(publicApi, require(path.join(staged, 'lib/exceljs.nodejs')));
-    assert.strictEqual(publicApi, require(path.join(staged, 'excel.js')));
-    assert.strictEqual(publicApi.Workbook, require(path.join(staged, 'lib/doc/workbook')));
-    assert.strictEqual(publicApi.Workbook, require(path.join(staged, 'lib/exceljs.bare')).Workbook);
-    assert.strictEqual(publicApi.Workbook, require(path.join(staged, 'lib/exceljs.browser')).Workbook);
+    const publicApi = require(root);
+    assert.strictEqual(publicApi, require(path.join(root, 'dist/index')));
+    assert.strictEqual(publicApi, require(path.join(root, 'lib/exceljs.nodejs')));
+    assert.strictEqual(publicApi, require(path.join(root, 'excel.js')));
+    assert.strictEqual(publicApi.Workbook, require(path.join(root, 'lib/doc/workbook')));
+    assert.strictEqual(publicApi.Workbook, require(path.join(root, 'lib/exceljs.bare')).Workbook);
+    assert.strictEqual(publicApi.Workbook, require(path.join(root, 'lib/exceljs.browser')).Workbook);
     assert.deepStrictEqual(Object.keys(publicApi).sort(), Object.keys(native).sort());
   });
 

@@ -2,7 +2,8 @@
 
 Le build Babel/Grunt et les adaptateurs de travail lib décrits ci-dessous sont
 remplacés par [ADR0004](0004-webpack-clean-workspace.md). Sources src et sortie
-dist restent ; les chemins historiques existent désormais dans le paquet préparé.
+dist restent. [ADR0005](0005-root-package-publication.md) définit désormais
+les façades historiques générées à la racine et la publication npm directe.
 
 17 novembre2026. Demande : organiser la bibliothèque selon les notions des
 autres libs3KLES, référence locale `3kles-corebe`, puis qualifier le packaging

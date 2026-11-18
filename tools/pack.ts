@@ -1,4 +1,4 @@
-/** npm pack operates on the prepared package, never on the development layout. */
+/** Package the verified root layout and keep local archives outside the package. */
 import childProcess = require('child_process');
 import fs = require('fs');
 import path = require('path');
@@ -6,9 +6,6 @@ import {repositoryRoot} from './repository-root';
 import {verifyBuild} from './build-state';
 
 function main(args: string[]): void {
-  if (args.includes('--guard-root')) {
-    throw new Error('Root npm pack is disabled. Use npm run package:pack or npm run package:dry-run to package dist/package.');
-  }
   const root = repositoryRoot();
   verifyBuild(root);
   const cli = process.env.npm_execpath || path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
@@ -19,10 +16,10 @@ function main(args: string[]): void {
   const command = [cli, 'pack', '--json'];
   if (dryRun) command.push('--dry-run');
   else command.push('--pack-destination', destination);
-  const result = childProcess.spawnSync(process.execPath, command, {cwd: path.join(root, 'dist/package'),
+  const result = childProcess.spawnSync(process.execPath, command, {cwd: root,
     encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, windowsHide: true});
   fs.writeFileSync(path.join(destination, 'command.log'), JSON.stringify({command: [process.execPath, ...command],
-    cwd: path.join(root, 'dist/package'), exitCode: result.status}) + '\n' + result.stdout + result.stderr, {flag: 'wx'});
+    cwd: root, exitCode: result.status}) + '\n' + result.stdout + result.stderr, {flag: 'wx'});
   if (result.stderr) process.stderr.write(result.stderr);
   if (result.status !== 0) {
     process.stderr.write(result.stdout || String(result.error || result.signal));

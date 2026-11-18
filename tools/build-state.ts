@@ -1,10 +1,10 @@
-/** Fingerprints establish that the staged package matches its current source inputs. */
+/** Fingerprints establish that the root package matches its current source inputs. */
 import fs = require('fs');
 import path = require('path');
 import crypto = require('crypto');
 import {repositoryRoot, filesUnder} from './repository-root';
 
-const ignored = new Set(['.git', '.baseline', '.codex-bootstrap', 'node_modules', 'dist', 'build']);
+const ignored = new Set(['.git', '.baseline', '.codex-bootstrap', 'node_modules', 'dist', 'build', 'lib', 'excel.js']);
 export function strayOutputs(root: string = repositoryRoot()): string[] {
   const walk = (directory: string): string[] => fs.readdirSync(directory).reduce((all: string[], name) => {
     const filename = path.join(directory, name);
@@ -16,8 +16,8 @@ export function strayOutputs(root: string = repositoryRoot()): string[] {
 
 export function assertCleanSources(root: string = repositoryRoot()): void {
   const stray = strayOutputs(root);
-  if (stray.length) throw new Error('Generated files outside dist/build:\n' + stray.join('\n'));
-  for (const name of ['lib', '.claude', '.grunt', '.babelrc', 'gruntfile.ts', 'gruntfile.js']) {
+  if (stray.length) throw new Error('Generated files outside dist/build/lib and excel.js:\n' + stray.join('\n'));
+  for (const name of ['.claude', '.grunt', '.babelrc', 'gruntfile.ts', 'gruntfile.js']) {
     if (fs.existsSync(path.join(root, name))) throw new Error(`Obsolete active build surface: ${name}`);
   }
 }
@@ -30,8 +30,7 @@ function runtimeInputs(root: string): string[] {
 }
 
 function runtimeOutputs(root: string): string[] {
-  return filesUnder(path.join(root, 'dist'))
-    .filter(filename => !filename.startsWith(path.join(root, 'dist/package') + path.sep));
+  return filesUnder(path.join(root, 'dist'));
 }
 
 export function recordRuntimeBuild(root: string = repositoryRoot()): void {
@@ -45,7 +44,7 @@ export function recordRuntimeBuild(root: string = repositoryRoot()): void {
 
 export function verifyRuntimeBuild(root: string = repositoryRoot()): void {
   const filename = path.join(root, 'build/runtime-build.json');
-  if (!fs.existsSync(filename)) throw new Error('Run npm run build before staging the package');
+  if (!fs.existsSync(filename)) throw new Error('Run npm run build before generating compatibility entries');
   const manifest = JSON.parse(fs.readFileSync(filename, 'utf8'));
   if (JSON.stringify(hashes(root, runtimeInputs(root))) !== JSON.stringify(manifest.inputs)) {
     throw new Error('Runtime inputs changed; rerun the Webpack build');
@@ -60,7 +59,7 @@ function inputs(root: string): string[] {
   return paths.concat(['index.d.ts', 'index.ts', 'excel.ts', 'README.md', 'NOTICE.md', 'CHANGELOG.md',
     'LICENSE', 'docs/development.md', 'docs/webpack-build.md', 'docs/typescript-migration.md',
     'package.json', 'package-lock.json', 'webpack.config.ts', 'tsconfig.json', 'tsconfig.build.json',
-    'tools/stage-package.ts', 'tools/webpack-assets.ts', 'tools/build-state.ts', 'tools/build-workers.ts',
+    'tools/build-compatibility.ts', 'tools/webpack-assets.ts', 'tools/build-state.ts', 'tools/build-workers.ts',
     'tools/qualify-package.ts', 'tools/test-browser.ts', 'tools/test-es5.ts',
     'tools/repository-root.ts'].map(filename => path.join(root, filename))).sort();
 }
@@ -70,8 +69,9 @@ function hashes(root: string, filenames: string[]): {[filename: string]: string}
 }
 
 function buildOutputs(root: string): string[] {
-  return filesUnder(path.join(root, 'dist')).concat(filesUnder(path.join(root, 'build/benchmarks')),
-    filesUnder(path.join(root, 'build/tools')));
+  return filesUnder(path.join(root, 'dist')).concat(filesUnder(path.join(root, 'lib')),
+    fs.existsSync(path.join(root, 'excel.js')) ? [path.join(root, 'excel.js')] : [],
+    filesUnder(path.join(root, 'build/benchmarks')), filesUnder(path.join(root, 'build/tools')));
 }
 
 export function recordBuild(root: string = repositoryRoot()): void {

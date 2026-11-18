@@ -49,6 +49,14 @@ include:
           stage: build
           auth_token: $NPM_TOKEN
           node_version: $NODE_VERSION
+          artifact_paths:
+              - dist/
+              - lib/
+              - excel.js
+              - package.json
+              - package-lock.json
+              - README.md
+              - LICENSE
           needs:
               - job: nexus_creds
               - job: lint

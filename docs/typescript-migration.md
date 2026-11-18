@@ -43,9 +43,11 @@ and without loading ts-node. The ad hoc diagnostics compile to
 `build/tools/qualification/`. [Development commands](development.md).
 
 `check:generated` verifies fingerprints for the build inputs, runtime outputs,
-workers, and staged package. To update packaged documentation after a
-documentation-only change, use `npm run package:stage`. After changing a runtime
-source or build configuration, rebuild before packaging.
+workers, and root compatibility entries. After changing a runtime source,
+packaged documentation, or build configuration, rebuild before using the
+verified packaging helpers. `build:compatibility` generates `lib/**` and
+`excel.js` at the root. Standard `npm pack` and `npm publish` use this root
+layout after the build and invoke no TypeScript lifecycle hook.
 
 [Build details](webpack-build.md), [installation](migration/package-rollout.md),
 and [rollback](migration/rollback.md).

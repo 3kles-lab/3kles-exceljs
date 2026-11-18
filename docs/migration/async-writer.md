@@ -16,11 +16,10 @@ Conserver l’archive immuable, son SHA256, son intégrité npm et le lockfile d
 consommateur. Plusieurs builds peuvent partager le même numéro de version.
 
 Les sources et outils sont en TypeScript ES2015 (ES6)/CommonJS. Webpack compile
-`src` vers `dist`, puis le staging `dist/package` prépare l'installation.
-Le point d'entrée public reste le package ; les adaptateurs historiques
-`excel.js` et `lib/**` sont générés dans le staging et livrés dans l'archive,
-sans sorties JavaScript à la racine des sources. Cette organisation ne change
-pas le contrat des appels existants.
+`src` vers `dist`, puis `build:compatibility` génère les adaptateurs historiques
+`excel.js` et `lib/**` à la racine du dépôt. Ces sorties sont ignorées par Git
+et livrées dans l'archive publiée depuis cette racine. Le point d'entrée public
+reste le package ; cette organisation conserve le contrat des appels existants.
 
 ## Contrat conservé et adoption explicite
 

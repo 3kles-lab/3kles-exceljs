@@ -1,5 +1,9 @@
 # ADR0004 — Webpack et espace de travail sans sorties parasites
 
+La préparation du paquet et la règle excluant les façades de la racine sont
+remplacées par [ADR0005](0005-root-package-publication.md). Les choix Webpack,
+TypeScript et d'identité des modules décrits ici restent applicables.
+
 17 novembre2026. Demande explicite : nettoyer les JS/maps visibles, remplacer
 Babel/Grunt et prendre réellement exemple sur 3kles-corebe. Complète ADR0003.
 

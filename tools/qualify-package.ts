@@ -1,4 +1,4 @@
-/** Local staged archives and isolated consumers only. Never publishes or builds. */
+/** Local root archives and isolated consumers only. Never publishes or builds. */
 import assert = require('assert');
 import crypto = require('crypto');
 import fs = require('fs');
@@ -85,19 +85,10 @@ async function main(args: string[]): Promise<void> {
   fs.mkdirSync(reportDirectory, {recursive: true});
   fs.mkdirSync(artifactDirectory, {recursive: true});
   const verifiedBuildOutputs = verifyBuild(root);
-  const ownerManifest = jsonFile(path.join(root, 'package.json'));
-  const stage = path.resolve(root, 'dist/package');
-  assert(fs.existsSync(path.join(stage, 'package.json')), 'Build and stage the package first: npm run build && npm run package:stage');
-  assert(!fs.lstatSync(stage).isSymbolicLink(), 'Package staging must be a real directory owned by this build');
-  assert(fs.realpathSync(stage).startsWith(fs.realpathSync(root) + path.sep), 'Package staging must remain inside the workspace');
-  const manifest = jsonFile(path.join(stage, 'package.json'));
-  for (const field of ['name', 'version', 'description', 'type', 'license', 'author',
-    'repository', 'homepage', 'bugs', 'keywords', 'funding', 'dependencies', 'engines',
-    'main', 'types', 'browser', 'files']) {
-    assert.deepStrictEqual(manifest[field], ownerManifest[field], `Staged package changed ${field}`);
-  }
-  for (const field of ['scripts', 'devDependencies', 'husky', 'lint-staged']) {
-    assert.strictEqual(manifest[field], undefined, `Development-only ${field} must not be shipped or trigger a staged lifecycle`);
+  const manifest = jsonFile(path.join(root, 'package.json'));
+  for (const lifecycle of ['prepack', 'prepare', 'prepublish', 'prepublishOnly', 'preinstall', 'install', 'postinstall']) {
+    assert.strictEqual((manifest.scripts || {})[lifecycle], undefined,
+      `Root packaging and consumer installation must not require a development lifecycle: ${lifecycle}`);
   }
   const before = ['package.json', 'package-lock.json', '.npmrc', 'LICENSE', 'index.d.ts']
     .filter(filename => fs.existsSync(path.join(root, filename)))
@@ -105,12 +96,13 @@ async function main(args: string[]): Promise<void> {
   const report: any = {phase: 'E', started: new Date().toISOString(), status: 'running',
     packageName: manifest.name, packageVersion: manifest.version, node: process.version,
     npmCli: npmCli(), artifacts: relative(artifactDirectory), commands: [], consumers: [],
-    staging: {directory: relative(stage), manifestSha256: sha256(path.join(stage, 'package.json')),
-      developmentLifecycleRemoved: true, owningIdentityAndRuntimeMetadataPreserved: true,
+    packaging: {directory: '.', manifestSha256: sha256(path.join(root, 'package.json')),
+      developmentLifecycleRequired: false, rootManifestPreserved: true,
       verifiedBuildOutputs},
     publishes: false, registryChanged: false, productionConsumersChanged: false};
   assert(process.allowedNodeEnvironmentFlags.has('--no-global-search-paths'), 'Qualification needs Node with global search isolation');
-  report.consumerIsolation = {nodePath: '', nodeOptions: '', nodeFlags: ['--no-global-search-paths'], productionInstallScripts: false};
+  report.consumerIsolation = {nodePath: '', nodeOptions: '', nodeFlags: ['--no-global-search-paths'],
+    productionInstallScripts: {candidate: true, 'legacy-alias': true, rollback: false}};
   report.qualificationSources = ['tools/qualify-package.ts', 'test/packaging/runtime.ts',
     'test/packaging/typescript-consumer.ts', 'test/packaging/rollback-consumer.ts']
     .map(filename => ({filename, sha256: sha256(path.join(root, filename))}));
@@ -166,12 +158,14 @@ async function main(args: string[]): Promise<void> {
   async function consumer(tarball: string, label: string, historical: boolean, dependencyName: string): Promise<any> {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), '3kles-exceljs-package-'));
     const expectedIdentity = historical ? historicalIdentity : {name: manifest.name, version: manifest.version};
-    const result: any = {label, directory, historical, dependencyName, expectedIdentity, preserved: true};
+    const result: any = {label, directory, historical, dependencyName, expectedIdentity, preserved: true,
+      productionInstallScripts: !historical};
     report.consumers.push(result);
     persist();
     fs.writeFileSync(path.join(directory, 'package.json'), JSON.stringify({name: `exceljs-${label}-consumer`,
       version: '0.0.0', private: true, dependencies: {[dependencyName]: `file:${tarball.replace(/\\/g, '/')}`}}, null, 2) + '\n');
-    await npm(`${label}-install-production`, ['install', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund'], directory);
+    await npm(`${label}-install-production`, ['install', '--omit=dev', ...(historical ? ['--ignore-scripts'] : []),
+      '--no-audit', '--no-fund'], directory);
     const packageRoot = path.join(directory, 'node_modules', ...dependencyName.split('/'));
     assert(fs.realpathSync(packageRoot).startsWith(fs.realpathSync(directory) + path.sep), 'Package must be physically isolated');
     assert(!fs.lstatSync(packageRoot).isSymbolicLink(), 'The installed package must not link to the workspace');
@@ -263,7 +257,7 @@ async function main(args: string[]): Promise<void> {
   }
 
   try {
-    const dryRun = await npm('dry-run', ['pack', '--dry-run', '--json', '--foreground-scripts=false'], stage);
+    const dryRun = await npm('dry-run', ['pack', '--dry-run', '--json', '--foreground-scripts=false'], root);
     report.dryRun = JSON.parse(dryRun.stdout)[0];
     assert.strictEqual(report.dryRun.name, manifest.name);
     assert.strictEqual(report.dryRun.version, manifest.version);
@@ -283,10 +277,10 @@ async function main(args: string[]): Promise<void> {
     for (const filename of assets) for (const directory of ['src', 'lib', 'dist', 'dist/es5']) {
       assert(files.includes(`${directory}/${filename}`), `Missing preserved asset: ${directory}/${filename}`);
     }
-    const stagedHashes = Object.fromEntries(files.map(filename => [filename, sha256(path.join(stage, filename))]));
+    const sourceHashes = Object.fromEntries(files.map(filename => [filename, sha256(path.join(root, filename))]));
     report.inventory = {required, excludedDevelopmentPaths: true, assets, assetLayouts: ['src', 'lib', 'dist', 'dist/es5'],
-      sourceMapsValidatedAfterInstall: true, stagedFiles: files.length};
-    const packed = await npm('pack', ['pack', '--json', '--foreground-scripts=false', '--pack-destination', artifactDirectory], stage);
+      sourceMapsValidatedAfterInstall: true, packagedFiles: files.length};
+    const packed = await npm('pack', ['pack', '--json', '--foreground-scripts=false', '--pack-destination', artifactDirectory], root);
     report.pack = JSON.parse(packed.stdout)[0];
     assert.strictEqual(report.pack.name, manifest.name);
     assert.strictEqual(report.pack.version, manifest.version);
@@ -297,11 +291,11 @@ async function main(args: string[]): Promise<void> {
       bytes: fs.statSync(tarball).size};
     persist();
     const installedCandidate = await consumer(tarball, 'candidate', false, manifest.name);
-    const different = files.filter(filename => sha256(path.join(stage, filename)) !== stagedHashes[filename] ||
-      sha256(path.join(installedCandidate.packageRoot, filename)) !== stagedHashes[filename]);
-    assert.deepStrictEqual(different, [], 'Every installed archive file must match the immutable staging directory');
-    report.staging.installedFilesCompared = files.length;
-    report.staging.installedFilesMatch = true;
+    const different = files.filter(filename => sha256(path.join(root, filename)) !== sourceHashes[filename] ||
+      sha256(path.join(installedCandidate.packageRoot, filename)) !== sourceHashes[filename]);
+    assert.deepStrictEqual(different, [], 'Every installed archive file must match the verified root package');
+    report.packaging.installedFilesCompared = files.length;
+    report.packaging.installedFilesMatch = true;
     const historicalFilename = `protobi-exceljs-${historicalIdentity.version}.tgz`;
     let historicalTarball = path.join(root, '.baseline', historicalFilename);
     const cached = fs.existsSync(historicalTarball);
@@ -317,7 +311,7 @@ async function main(args: string[]): Promise<void> {
     report.rollbackTarball = {path: relative(historicalTarball), sha256: historicalDigest, cached};
     await consumer(historicalTarball, 'rollback', true, historicalIdentity.name);
     const installedAlias = await consumer(tarball, 'legacy-alias', false, historicalIdentity.name);
-    const aliasDifferent = files.filter(filename => sha256(path.join(installedAlias.packageRoot, filename)) !== stagedHashes[filename]);
+    const aliasDifferent = files.filter(filename => sha256(path.join(installedAlias.packageRoot, filename)) !== sourceHashes[filename]);
     assert.deepStrictEqual(aliasDifferent, [], 'The legacy dependency name must install the unchanged candidate archive');
     report.legacyAlias = {dependencyName: historicalIdentity.name, installedIdentity: installedAlias.installedIdentity,
       installedFilesCompared: files.length, installedFilesMatch: true, localFileAliasOnly: true};

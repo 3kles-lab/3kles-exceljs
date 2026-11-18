@@ -7,10 +7,11 @@ un projet de test isolé.
 
 Depuis [ADR0004](../adr/0004-webpack-clean-workspace.md), Webpack/ts-loader
 compile les sources TypeScript de `src` en ES2015 (ES6)/CommonJS dans `dist`.
-Babel/Grunt et les sorties à côté des sources sont retirés. Le staging
-`dist/package` prépare la disposition installable ; les anciens chemins
-`lib/**` et `excel.js` y sont générés pour la compatibilité, puis livrés dans
-l'archive. Ils ne sont pas recréés à la racine du dépôt.
+Babel/Grunt et les sorties à côté des sources sont retirés.
+[ADR0005](../adr/0005-root-package-publication.md) aligne le packaging sur
+`3kles-corebe` : le build génère les anciens chemins `lib/**` et `excel.js`
+à la racine du dépôt, puis npm publie depuis cette racine. Ces fichiers de
+compatibilité sont ignorés par Git.
 
 ```sh
 npm ci
@@ -21,7 +22,7 @@ npm run test:package -- --browser
 `npm test` exécute la suite native et la suite ES5 ; `test:all` en reste un alias.
 `test:native` reconstruit puis exécute les suites unitaires, intégration, e2e,
 TypeScript, navigateur et distribution. `test:package` reconstruit
-les artefacts et le staging, contrôle `npm pack --dry-run`, produit une tarball,
+les distributions et les adaptateurs, contrôle `npm pack --dry-run`, produit une tarball,
 puis qualifie son installation isolée en JavaScript, TypeScript et, avec
 `--browser`, les deux bundles navigateur. La qualification installe également
 la référence historique du rollback. Si son archive est absente du cache local,
@@ -35,18 +36,21 @@ Les commandes séparées `npm run package:dry-run` et `npm run package:pack`
 restent disponibles pour contrôler ou créer une archive sans ce protocole
 complet. Elles reconstruisent également la bibliothèque.
 
-Toutes ces archives sont créées avec `dist/package` comme répertoire courant
-de `npm pack`. Un `npm pack` direct à la racine est refusé, car il ne pourrait
-pas aplatir le staging et conserver les anciens chemins. Le manifest embarqué
-exclut les scripts de développement, hooks et `devDependencies` ; aucune
-compilation n'est requise à l'installation.
+Toutes ces archives sont créées avec la racine du dépôt comme répertoire
+courant de `npm pack`. Après `npm run build`, `npm pack` et `npm publish`
+s'utilisent directement à cette racine. Le manifest embarqué est celui du dépôt,
+avec ses scripts et `devDependencies`, comme dans `3kles-corebe`. La liste
+`files` sélectionne les fichiers livrés. Aucun hook `prepack` ou d'installation
+ne lance de compilateur ; les consommateurs reçoivent le runtime déjà compilé.
+Les jobs CI de publication utilisent les sorties `dist/`, `lib/` et `excel.js`
+du build, sans installer les dépendances de développement de la bibliothèque.
 Les anciens documents de contribution/suivi upstream et le dossier .github
 sont archivés dans le dépôt et exclus de la tarball. Celle-ci conserve LICENSE,
 NOTICE.md, le README actuel et les guides de consommation/build.
 Le contrôle de fraîcheur vérifie les empreintes des sources, de Webpack et de
 ses sorties avant toute qualification ou archive.
-Pour un lien de développement avec imports privés historiques, pointer le
-paquet prêt sous dist/package plutôt que la racine de sources nettoyée.
+Pour un lien de développement avec imports privés historiques, construire
+la bibliothèque puis pointer la racine du dépôt.
 
 ## Identité des artefacts
 
@@ -93,7 +97,8 @@ La cible reste TypeScript ES2015/CommonJS. Le build natif émet par défaut dans
 navigateur et `dist/es5` historiques restent distinctes. L'ancien `excel.js`
 reste un adaptateur dans le paquet installé, où `lib` contient aussi les
 façades vers les sorties natives ; les imports historiques conservent leur objet
-CommonJS. Ces fichiers ne sont plus créés à la racine du dépôt de sources.
+CommonJS. Ces fichiers sont générés à la racine par `build:compatibility` ;
+les sources TypeScript restent sous `src`.
 
 `require.resolve('@3kles/3kles-exceljs')` vise dist/index.js. Pour
 localiser la racine du paquet, partir de
@@ -115,6 +120,11 @@ domaines et les chemins réellement inclus sont vérifiés dans la tarball.
 
 ## Installation isolée
 
+Le candidat et son alias sont installés avec les scripts npm autorisés, sans
+compilateur présent dans le consommateur initial. Cela vérifie qu’une
+installation standard de la bibliothèque n’a pas besoin de `ts-node`.
+La référence historique du rollback conserve `--ignore-scripts`.
+
 La commande de qualification construit la bibliothèque, vérifie le
 contenu du paquet avec `npm pack --dry-run`, produit une tarball locale et
 l'installe dans un répertoire consommateur neuf. Le rapport donne les chemins
@@ -134,7 +144,7 @@ L'étape d'installation appelle une commande équivalente à :
 
 ```sh
 npm init -y
-npm install --omit=dev --save-exact --ignore-scripts --no-audit --no-fund /chemin/absolu/candidat.tgz
+npm install --omit=dev --save-exact --no-audit --no-fund /chemin/absolu/candidat.tgz
 ```
 
 Exécuter ces commandes dans un nouveau dossier de test vide, hors du dépôt,
