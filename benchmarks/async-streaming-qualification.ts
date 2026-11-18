@@ -210,7 +210,7 @@ async function runCase(input: any = {}) {
       queues.logicalTotal = (Object.values(queues) as number[]).reduce((sum, value) => sum + value, 0);
       const value: any = {phase, rowCount, elapsedMs: Math.round(performance.now() - started),
         ...process.memoryUsage(), ...queues,
-        uncommittedRows: (sheet._rows || []).filter(Boolean).length,
+    uncommittedRows: sheet._pendingRows?.size ?? (sheet._rows || []).filter(Boolean).length,
         styles: writer.styles.model.styles.length, sharedStrings: writer.sharedStrings.count,
         failureSubscribers: writer._failureListeners.size, trackedStreams: writer._tracked.size, outputBytes};
       for (const key of ['rss', 'heapUsed', 'external', 'arrayBuffers', ...Object.keys(queues),

@@ -19,7 +19,7 @@ function copyTree(source: string, destination: string): void {
 }
 
 describe('Root package publication', () => {
-  it('packs the root layout and publishes it without development dependencies', function() {
+  it('packs the root layout and verifies a publish dry run without development dependencies', function() {
     this.timeout(60000);
     const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
     const npm = process.env.npm_execpath || path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
@@ -55,7 +55,9 @@ describe('Root package publication', () => {
       for (const filename of ['package.json', ...manifest.files]) copyTree(path.join(root, filename), path.join(fixture, filename));
       assert.throws(() => moduleApi.createRequire(path.join(fixture, 'package.json')).resolve('ts-node/register'),
         {code: 'MODULE_NOT_FOUND'});
-      const published = run(['publish', '--dry-run', '--json', '--registry', 'https://registry.npmjs.org/', '--access', 'public'], fixture);
+      // This checks the package inventory independently of versions already present in the registry.
+      const published = run(['publish', '--dry-run', '--offline', '--cache', path.join(fixture, '.npm-cache'),
+        '--json', '--registry', 'https://registry.npmjs.org/', '--access', 'public'], fixture);
       assert.strictEqual(published.name, manifest.name);
       assert.strictEqual(published.version, manifest.version);
       assert.deepStrictEqual(published.files.map((file: any) => file.path).sort(), [...inventory].sort(),

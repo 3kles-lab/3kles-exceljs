@@ -133,8 +133,8 @@ class CSV {
             if (value.text || value.hyperlink) {
               return value.hyperlink || value.text || '';
             }
-            if (value.formula || value.result) {
-              return value.result || '';
+            if (value.formula || value.sharedFormula || value.result) {
+              return value.result ?? '';
             }
             if (value instanceof Date) {
               if (dateFormat) {

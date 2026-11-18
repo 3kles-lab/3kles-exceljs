@@ -783,7 +783,9 @@ class FormulaValue {
       }
     };
     cp('formula');
-    cp('result');
+    if (model.result !== undefined && model.result !== null) {
+      copy.result = model.result;
+    }
     cp('ref');
     cp('shareType');
     cp('sharedFormula');
@@ -865,6 +867,9 @@ class FormulaValue {
     if (typeof v === 'number') {
       return Enums.ValueType.Number;
     }
+    if (typeof v === 'boolean') {
+      return Enums.ValueType.Boolean;
+    }
     if (v instanceof Date) {
       return Enums.ValueType.Date;
     }
@@ -897,13 +902,13 @@ class FormulaValue {
   }
 
   toCsvString() {
-    return `${this.model.result || ''}`;
+    return `${this.model.result ?? ''}`;
   }
 
   release() {}
 
   toString() {
-    return this.model.result ? this.model.result.toString() : '';
+    return this.model.result == null ? '' : this.model.result.toString();
   }
 }
 

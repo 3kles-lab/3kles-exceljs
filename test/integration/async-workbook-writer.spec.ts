@@ -101,6 +101,38 @@ describe('AsyncWorkbookWriter public contract', function() {
     assert.strictEqual(workbook.worksheets.length, 0);
   });
 
+  it('commits sparse rows in order without shifting a long gap', async function() {
+    this.timeout(3000);
+    const {writer, destination} = create();
+    const sheet = writer.addWorksheet('Sparse');
+    const distant = sheet.getRow(16000);
+    distant.getCell(1).value = 'distant';
+    const first = sheet.getRow(2);
+    first.getCell(1).value = 'merged';
+    sheet.mergeCells('A2:A3');
+    const last = sheet.addRow(['last']);
+    assert.strictEqual(last.number, 16001);
+    assert.strictEqual(sheet.lastRow, last);
+
+    const visited: number[] = [];
+    sheet.eachRow((row, number) => visited.push(number));
+    assert.deepStrictEqual(visited, [2, 3, 16000, 16001]);
+    await first.commitAsync();
+    assert.strictEqual(sheet.findRow(2), undefined);
+    assert.strictEqual(sheet.findRow(16000), distant);
+    await distant.commitAsync();
+    await first.commitAsync();
+    assert.strictEqual(sheet.findRow(16001), last);
+    await writer.commit();
+
+    const {workbook, zip} = await readWorkbook(ExcelJS, destination.buffer());
+    const xml = await zip.file('xl/worksheets/sheet1.xml').async('string');
+    assert.deepStrictEqual(Array.from(xml.matchAll(/<row r="(\d+)"/g), match => Number(match[1])), [2, 3, 16000, 16001]);
+    assert.strictEqual(workbook.getWorksheet('Sparse').getCell('A3').master.value, 'merged');
+    assert.strictEqual(workbook.getWorksheet('Sparse').getCell('A16000').value, 'distant');
+    assert.strictEqual(workbook.getWorksheet('Sparse').getCell('A16001').value, 'last');
+  });
+
   it('memoizes an in-flight row and rejects a different concurrent operation without enqueuing it', async function() {
     const {writer, destination} = create();
     const sheet = writer.addWorksheet('Order');

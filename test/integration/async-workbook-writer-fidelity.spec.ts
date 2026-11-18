@@ -65,6 +65,8 @@ describe('AsyncWorkbookWriter fidelity against the legacy writer', function() {
     assert.strictEqual(sheet.getCell('G1').formula, '1-1');
     assert.strictEqual(sheet.getCell('G1').result, 0);
     assert.strictEqual(sheet.getCell('H1').result, false);
+    assert.deepStrictEqual(sheet.getCell('G1').value, {formula: '1-1', result: 0});
+    assert.deepStrictEqual(sheet.getCell('H1').value, {formula: '1=2', result: false});
     assert.strictEqual(sheet.getCell('I1').result, 2);
     // Both the written string type and its empty readback are preserved (RD-01).
     assert(/\bt="str"/.test(xmlCell(xml, 'C1')));

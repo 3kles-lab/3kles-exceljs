@@ -66,6 +66,16 @@ describe('ExcelJS', () => {
       })
       .catch(unexpectedError(done));
   });
+  it('preserves Unicode across chunks when loading an XLSX workbook', async () => {
+    const text = 'Café 東京 🙂 '.repeat(2000);
+    const wb = new ExcelJS.Workbook();
+    wb.addWorksheet('Unicode').getCell('A1').value = text;
+
+    const loaded = new ExcelJS.Workbook();
+    await loaded.xlsx.load(await wb.xlsx.writeBuffer());
+
+    expect(loaded.getWorksheet('Unicode').getCell('A1').value).toEqual(text);
+  });
   it('should write csv via buffer', done => {
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet('blort');

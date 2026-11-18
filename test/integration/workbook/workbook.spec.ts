@@ -448,6 +448,19 @@ describe('Workbook', () => {
         });
     });
 
+    it('exports falsy cached formula results to CSV', async () => {
+      const workbook = new ExcelJS.Workbook();
+      workbook.addWorksheet('Formulas').addRow([
+        {formula: '1-1', result: 0},
+        {formula: '1=2', result: false},
+        {sharedFormula: 'B1', result: false},
+        {formula: '""', result: ''},
+      ]);
+
+      const csv = await workbook.csv.writeBuffer();
+      expect(csv.toString('utf8')).to.equal('0,false,false,');
+    });
+
     it('csv file', function() {
       this.timeout(5000);
 

@@ -310,6 +310,23 @@ describe('Cell', () => {
     expect(a1.effectiveType).to.equal(Enums.ValueType.Hyperlink);
   });
 
+  it('keeps cached zero, false and empty text in formula values', () => {
+    const cell = sheetMock.getCell('A1');
+    const cases = [
+      {result: 0, type: Enums.ValueType.Number, text: '0'},
+      {result: false, type: Enums.ValueType.Boolean, text: 'false'},
+      {result: '', type: Enums.ValueType.String, text: ''},
+    ];
+    for (const {result, type, text} of cases) {
+      const formula = {formula: 'A2', result};
+      cell.value = formula;
+      expect(cell.value).to.deep.equal(formula);
+      expect(cell.effectiveType).to.equal(type);
+      expect(cell.text).to.equal(text);
+      expect(cell.toCsvString()).to.equal(text);
+    }
+  });
+
   it('shares formulas', () => {
     const a1 = sheetMock.getCell('A1');
     const b1 = sheetMock.getCell('B1');

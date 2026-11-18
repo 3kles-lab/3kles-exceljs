@@ -31,7 +31,7 @@ describe('Standalone Jasmine runner', () => {
     assert.strictEqual(context.__qaResults.specs.length, 1);
     assert.strictEqual(context.__qaResults.overallStatus, 'passed');
     const source = browserSpecScript(path.resolve(__dirname, '../../browser/exceljs.spec.ts'));
-    assert.strictEqual(source.expectedSpecs, 3);
+    assert.strictEqual(source.expectedSpecs, 4);
     assert(!source.code.includes('Object.defineProperty(exports'), 'Browser specs must not depend on a CommonJS loader');
   });
 });

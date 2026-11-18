@@ -5,6 +5,9 @@ import AsyncZipTransport = require('./async-zip-transport');
 import Row = require('../../doc/row');
 const {AsyncSheetRelsWriter, AsyncSheetCommentsWriter}: typeof import('./async-sheet-parts') = require('./async-sheet-parts');
 
+const MAX_EXCEL_ROW = 1048576;
+type AsyncRow = Row & {commitAsync(): Promise<void>};
+
 function codedError(code: string, message: string): Error & {code: string} {
   const error = new Error(message) as Error & {code: string};
   error.code = code;
@@ -17,7 +20,8 @@ class AsyncWorksheetWriter extends WorksheetWriter {
   _headerWritten: boolean;
   _captureStream: {write(value: AsyncZipTransport.XmlValue): boolean} | null;
   _commitPromise: Promise<void> | null;
-  _lastCommittedRow: number;
+  private readonly _pendingRows = new Map<number, AsyncRow>();
+  private _lastOpenedRow = 0;
   _closing: boolean;
   _sheetRelsWriter: InstanceType<typeof AsyncSheetRelsWriter>;
   _sheetCommentsWriter: InstanceType<typeof AsyncSheetCommentsWriter>;
@@ -34,7 +38,6 @@ class AsyncWorksheetWriter extends WorksheetWriter {
     this._headerWritten = false;
     this._captureStream = null;
     this._commitPromise = null;
-    this._lastCommittedRow = 0;
     this._closing = false;
   }
 
@@ -66,24 +69,52 @@ class AsyncWorksheetWriter extends WorksheetWriter {
     }
   }
 
-  _withAsyncCommit(row: Row): Row & {commitAsync(): Promise<void>} {
-    if (row && !Object.prototype.hasOwnProperty.call(row, 'commitAsync')) {
-      const worksheet = this;
-      Object.defineProperty(row, 'commitAsync', {
-        value() { return worksheet._commitRowAsync(this); },
-      });
+  getRow(number: number): AsyncRow {
+    this._assertRowsMutable();
+    if (number < this._rowZero) {
+      throw new Error('Out of bounds: this row has been committed');
     }
-    return row as Row & {commitAsync(): Promise<void>};
+    if (!Number.isInteger(number) || number > MAX_EXCEL_ROW) {
+      throw new RangeError(`Row number must be between 1 and ${MAX_EXCEL_ROW}`);
+    }
+    let row = this._pendingRows.get(number);
+    if (!row) {
+      const worksheet = this;
+      row = Object.defineProperty(new Row(this, number), 'commitAsync', {
+        value() { return worksheet._commitRowAsync(this); },
+      }) as AsyncRow;
+      this._pendingRows.set(number, row);
+      this._lastOpenedRow = Math.max(this._lastOpenedRow, number);
+    }
+    return row;
   }
 
-  getRow(number?: any) {
-    this._assertRowsMutable();
-    return this._withAsyncCommit(super.getRow(number));
+  findRow(number: number) {
+    return this._pendingRows.get(number);
+  }
+
+  get lastRow() {
+    return this.findRow(this._lastOpenedRow);
   }
 
   addRow(value?: any) {
-    this._assertRowsMutable();
-    return this._withAsyncCommit(super.addRow(value));
+    const row = this.getRow(this._lastOpenedRow + 1);
+    row.values = value;
+    return row;
+  }
+
+  eachRow(options?: any, iteratee?: any) {
+    if (!iteratee) {
+      iteratee = options;
+      options = undefined;
+    }
+    const lastRow = this._lastOpenedRow;
+    for (let number = this._rowZero; number <= lastRow; number++) {
+      const row = options?.includeEmpty ? this.getRow(number) : this.findRow(number);
+      if (row && (options?.includeEmpty || row.hasValues)) {
+        iteratee(row, number);
+      }
+    }
   }
 
   set columns(value) {
@@ -171,7 +202,7 @@ class AsyncWorksheetWriter extends WorksheetWriter {
   }
 
   _commitRowAsync(row: Row): Promise<void> {
-    const complete = row.number <= this._lastCommittedRow ? Promise.resolve() : undefined;
+    const complete = row.number < this._rowZero ? Promise.resolve() : undefined;
     return this._workbook._runOperation(row, () => this._commitRowsThrough(row.number), complete);
   }
 
@@ -181,11 +212,14 @@ class AsyncWorksheetWriter extends WorksheetWriter {
       throw codedError('ERR_XLSX_WORKSHEET_COMMITTED', 'The worksheet has already been committed');
     }
     if (!this._headerWritten) await this._ensureOpen();
-    while (this._rows.length && this._rowZero <= number) {
-      const row = this._rows[0];
-      if (row) await this._writeSerialized('_writeRow', row);
-      this._rows.shift();
-      this._lastCommittedRow = this._rowZero++;
+    // Advance the watermark without moving later rows or allocating entries for gaps.
+    while (this._rowZero <= number) {
+      const row = this._pendingRows.get(this._rowZero);
+      if (row) {
+        await this._writeSerialized('_writeRow', row);
+        this._pendingRows.delete(this._rowZero);
+      }
+      this._rowZero++;
     }
   }
 
@@ -199,7 +233,7 @@ class AsyncWorksheetWriter extends WorksheetWriter {
 
   async _commitAsyncInternal(): Promise<void> {
     if (this.committed) return;
-    await this._commitRowsThrough(this._rowZero + this._rows.length - 1);
+    await this._commitRowsThrough(this._lastOpenedRow);
     this._closing = true;
     const methods = [
       '_writeCloseSheetData', '_writeAutoFilter', '_writeMergeCells', '_writeConditionalFormatting',
@@ -211,7 +245,6 @@ class AsyncWorksheetWriter extends WorksheetWriter {
     await this._part.end();
     await this._sheetCommentsWriter.writeParts(this._workbook._transport);
     await this._sheetRelsWriter.writePart(this._workbook._transport);
-    this._rows = null;
     this.committed = true;
     this._closing = false;
     if (!this._commitPromise) this._commitPromise = Promise.resolve();
