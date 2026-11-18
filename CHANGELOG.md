@@ -1,3 +1,10 @@
+## [1.0.1](http://gitlab.3kles.local/3kles/lib/corejs/3kles-exceljs/compare/v1.0.0...v1.0.1) (2026-11-18)
+
+
+### Bug Fixes
+
+* preserve streaming Excel data and sparse row performance ([4ad1ffa](http://gitlab.3kles.local/3kles/lib/corejs/3kles-exceljs/commit/4ad1ffab87199cbb65a70120c285c1a43f7c1324))
+
 # 1.0.0 (2026-11-18)
 
 
