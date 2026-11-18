@@ -1,3 +1,16 @@
+# 1.0.0 (2026-11-18)
+
+
+### Bug Fixes
+
+* ci ([7037190](http://gitlab.3kles.local/3kles/lib/corejs/3kles-exceljs/commit/7037190ef8b826179c11130ffbba54000a4dc0bb))
+* release ([243d02d](http://gitlab.3kles.local/3kles/lib/corejs/3kles-exceljs/commit/243d02d727567e9f025c23d36a3cf32a7a17cb74))
+
+
+### Features
+
+* initial commit ([3f2909a](http://gitlab.3kles.local/3kles/lib/corejs/3kles-exceljs/commit/3f2909a558fcf876848d517a034d4ee07be3f9f3))
+
 # Changelog
 
 ## Unreleased
