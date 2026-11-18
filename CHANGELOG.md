@@ -1,3 +1,11 @@
+## [1.0.1](http://gitlab.3kles.local/3kles/lib/corejs/3kles-exceljs/compare/v1.0.0...v1.0.1) (2026-11-18)
+
+
+### Bug Fixes
+
+* improve writer and reader ([47a8aae](http://gitlab.3kles.local/3kles/lib/corejs/3kles-exceljs/commit/47a8aae1ec60cc86078f98f6285726b20a6b35cf))
+* releaserc ([8e1e6c6](http://gitlab.3kles.local/3kles/lib/corejs/3kles-exceljs/commit/8e1e6c6dd33b10da0e11cff84c283a31a4f9214d))
+
 # 1.0.0 (2026-11-18)
 
 
