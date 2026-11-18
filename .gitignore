@@ -1,0 +1,71 @@
+# Logs
+logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+
+# Generated files
+# Source checks use noEmit. Tests reject generated files next to sources.
+/*.js
+/lib/
+/test/**/*.js
+/benchmarks/**/*.js
+/tools/**/*.js
+*.js.map
+/.build/
+/dist/
+/build/
+
+# Test Output Folder
+out/*
+
+# Tmp folder
+tmp/*
+
+# WebStorm
+.idea
+
+# VS Code
+.vscode
+
+# Intellij IDEA
+exceljs.iml
+
+# Coverage directory used by tools like istanbul
+coverage
+
+# Dependency directory
+# https://www.npmjs.org/doc/misc/npm-faq.html#should-i-check-my-node_modules-folder-into-git-
+node_modules
+
+# gold internals
+test/integration/data/gold
+
+# bundle files
+/test/manual/public/exceljs.js
+/test/manual/public/exceljs.min.js
+
+# optional switch off tests
+.disable-test-*
+
+# Mac files
+.DS_Store
+
+# Ignore xlsx files generated during testing
+*.xlsx
+enpm-lock.yaml
+
+
+# private test space
+lab
+
+# Local qualification evidence and pre-migration backups
+/.baseline/
+/.codex-bootstrap/
+/docs/reports/
+/docs/*-files.txt
+/docs/security_review_2025.md
+/docs/security_disclosure_guidelines.md

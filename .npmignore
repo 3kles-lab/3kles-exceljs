@@ -1,0 +1,15 @@
+build
+node_modules
+src
+index.ts
+tsconfig.json
+eslintrc.json
+package-lock.json
+yarn.lock
+jest.config.js
+webpack.config.js
+*.yml
+*.md
+.*ignore
+.env
+reports

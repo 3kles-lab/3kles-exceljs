@@ -1,0 +1,3 @@
+# Sources are TypeScript; generated JavaScript belongs in dist/build.
+*.js text eol=lf linguist-generated=true -whitespace
+*.ts text eol=lf linguist-generated=false

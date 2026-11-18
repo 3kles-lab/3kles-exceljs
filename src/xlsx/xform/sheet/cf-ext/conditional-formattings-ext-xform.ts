@@ -1,0 +1,53 @@
+import CompositeXform = require('../../composite-xform');
+
+import CfRuleExtXform = require('./cf-rule-ext-xform');
+import ConditionalFormattingExtXform = require('./conditional-formatting-ext-xform');
+
+class ConditionalFormattingsExtXform extends CompositeXform {
+  // Legacy OOXML models are dynamic; types are refined incrementally.
+  [key: string]: any;
+
+  constructor() {
+    super();
+
+    this.map = {
+      'x14:conditionalFormatting': (this.cfXform = new ConditionalFormattingExtXform()),
+    };
+  }
+
+  get tag() {
+    return 'x14:conditionalFormattings';
+  }
+
+  hasContent(model?: any) {
+    if (model.hasExtContent === undefined) {
+      model.hasExtContent = model.some(cf => cf.rules.some(CfRuleExtXform.isExt));
+    }
+    return model.hasExtContent;
+  }
+
+  prepare(model?: any, options?: any) {
+    model.forEach(cf => {
+      this.cfXform.prepare(cf, options);
+    });
+  }
+
+  render(xmlStream?: any, model?: any) {
+    if (this.hasContent(model)) {
+      xmlStream.openNode(this.tag);
+      model.forEach(cf => this.cfXform.render(xmlStream, cf));
+      xmlStream.closeNode();
+    }
+  }
+
+  createNewModel() {
+    return [];
+  }
+
+  onParserClose(name?: any, parser?: any) {
+    // model is array of conditional formatting objects
+    this.model.push(parser.model);
+  }
+}
+
+export = ConditionalFormattingsExtXform;

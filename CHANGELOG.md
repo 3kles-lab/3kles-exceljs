@@ -1,0 +1,79 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- Webpack/ts-loader builds, direct TypeScript test execution and a compatible
+  package stage under dist/package. Runtime CommonJS modules remain external
+  to each other so native constructor identity and historical imports survive.
+
+- Source organization under src with domain barrels and adjacent interfaces,
+  a default dist build, and generated lib compatibility entries. CommonJS
+  exports, constructor identity and historical JavaScript import paths remain.
+- Local tarball qualification with isolated production and strict ES2015
+  TypeScript consumers, installed browser bundles and a tested historical rollback.
+
+- TypeScript sources for the library, tests and tooling, compiled to ES2015
+  CommonJS at the existing runtime paths. Generated-output verification keeps
+  the shipped JavaScript aligned with its TypeScript sources; legacy public
+  declarations remain in index.d.ts. Internal typing remains progressive.
+
+- Additive Node.js `ExcelJS.stream.xlsx.AsyncWorkbookWriter`, with awaited row
+  and worksheet commits, explicit cancellation, sequential ZIP entry production
+  and a dedicated transport that propagates downstream pressure.
+- Streaming-specific TypeScript declarations and public examples, including
+  typed cell/column references. Legacy row and worksheet commit signatures
+  remain synchronous.
+- Contract, lifecycle, style fidelity, CommonJS/TypeScript and qualification
+  diagnostics using real XLSX files, ZIP CRC checks and readback.
+
+### Fixed
+
+- Group automated and manual tests under test, measurements under benchmarks,
+  and focused diagnostics under tools/qualification. Keep generated output
+  under dist/build and ordinary development conventions in docs/development.md.
+
+- Remove generated JavaScript/maps from source, test and tool directories.
+  TypeScript defaults to noEmit for checks; benchmark workers alone compile
+  into build to preserve meaningful heap-limited measurements.
+- Replace inherited Babel/Grunt/Browserify tasks with Webpack, and initialize
+  Jasmine explicitly without generated runners. Archive obsolete formatting
+  and build configuration with its provenance.
+
+- Explicit ES5 syntax compilation and an independent ES5 implementation graph;
+  preserve JSON/XML/relationship assets and keep native/browser entry filenames
+  separate so TypeScript rebuilds cannot overwrite the public bare UMD bundle.
+- Declare the existing core-js and regenerator-runtime polyfills as runtime
+  dependencies for the browser CommonJS entry. Their ranges and all locked
+  dependency versions/resolutions remain unchanged; both licenses are MIT.
+
+- Preserve explicit row heights in independent Excel loading by serializing
+  a minimal normal sheet view when no views are supplied. Existing explicit
+  views and input models are preserved; height values are not rescaled.
+- Load the boot file actually supplied by the pinned Jasmine version and
+  repair the historical TypeScript stream test to use the current read API.
+
+- Preserve styles on entirely empty rows and explicitly styled Null cells in
+  the document/streaming paths. Row styles do not require materialized cells,
+  and `Row.hasValues` retains its existing value semantics.
+- Resolve `AsyncWorkbookWriter.commit()` after the writable side of a caller's
+  `Duplex` finishes so the caller can read the buffered output after commit.
+  Continue observing errors when stream destruction has already started.
+
+### Migration and qualification
+
+- The async constructor requires an explicit native Writable or a filename
+  created exclusively with `wx`; it allows one active worksheet and one public
+  commit operation at a time. Output lifetime and cleanup belong to the async
+  writer. These rules do not alter the legacy constructor.
+- Memory guarantees exclude caller-held models, cardinality-dependent tables
+  and metadata, the largest materialized XML part and destinations retaining
+  the output. No universal RSS limit or performance improvement is asserted.
+- Phase D independently verifies heights and styles in Excel16 build19725
+  after the TypeScript migration. The original height failure and its isolated
+  cause remain documented with separate before/after evidence. See docs/phase-d.md
+  for executed tests, measurements and the remaining platform limitations.
+- The local package identity is `@3kles/3kles-exceljs@1.0.0`. The installation
+  and rollback guides cover the new import and the local alias for consumers
+  that still import `@protobi/exceljs`.

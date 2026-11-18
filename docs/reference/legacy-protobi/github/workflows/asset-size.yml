@@ -1,0 +1,18 @@
+name: Asset size
+
+on: [pull_request]
+
+jobs:
+  build:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11
+      - uses: actions/setup-node@5e21ff4d9bc1a8cf6de233a3057d20ec6b3fb69d
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Record built browser sizes
+        run: node -e "const fs=require('fs'); for (const name of ['exceljs.js','exceljs.min.js','exceljs.bare.js','exceljs.bare.min.js']) console.log(name+': '+fs.statSync('dist/'+name).size+' bytes');"

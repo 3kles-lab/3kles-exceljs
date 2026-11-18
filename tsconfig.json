@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2015",
+    "newLine": "lf",
+    "lib": [
+      "es2020",
+      "dom"
+    ],
+    "downlevelIteration": true,
+    "noEmitOnError": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "types": [
+      "node",
+      "mocha"
+    ],
+    "noEmit": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "benchmarks/**/*.ts",
+    "tools/**/*.ts",
+    "docs/contracts/streaming-api.examples.ts",
+    "types/**/*.d.ts",
+    "excel.ts",
+    "index.ts",
+    "webpack.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist",
+    ".baseline",
+    ".codex-bootstrap"
+  ]
+}

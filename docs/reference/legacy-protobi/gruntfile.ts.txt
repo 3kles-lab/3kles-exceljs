@@ -1,0 +1,147 @@
+'use strict';
+
+export = function(grunt?: any) {
+  grunt.loadNpmTasks('grunt-babel');
+  grunt.loadNpmTasks('grunt-browserify');
+  grunt.loadNpmTasks('grunt-terser');
+  grunt.loadNpmTasks('grunt-contrib-jasmine');
+  grunt.loadNpmTasks('grunt-contrib-copy');
+  grunt.loadNpmTasks('grunt-exorcise');
+
+  grunt.initConfig({
+    babel: {
+      options: {
+        sourceMap: true,
+        compact: false,
+        babelrc: false,
+        configFile: false,
+        presets: [['@babel/preset-env', {targets: {ie: '11'}}]],
+      },
+      dist: {
+        files: [
+          {
+            expand: true,
+            src: ['./dist/doc/**/*.js', './dist/csv/**/*.js', './dist/stream/**/*.js',
+              './dist/xlsx/**/*.js', './dist/utils/**/*.js', './dist/platform/**/*.js',
+              './dist/entries/**/*.js', './dist/index.js', './dist/exceljs.nodejs.js', './spec/browser/*.js'],
+            dest: './build/',
+          },
+        ],
+      },
+    },
+    browserify: {
+      options: {
+        transform: [
+          [
+            'babelify',
+            {
+              // enable babel transpile for node_modules
+              global: true,
+              presets: ['@babel/preset-env'],
+              // core-js should not be transpiled
+              // See https://github.com/zloirock/core-js/issues/514
+              ignore: [/node_modules[\\/]core-js/],
+            },
+          ],
+        ],
+        browserifyOptions: {
+          // enable source map for browserify
+          debug: true,
+          standalone: 'ExcelJS',
+        },
+      },
+      bare: {
+        // keep the original source for source maps
+        src: ['./dist/entries/bare.js'],
+        dest: './dist/exceljs.bare.js',
+      },
+      bundle: {
+        // keep the original source for source maps
+        src: ['./dist/entries/browser.js'],
+        dest: './dist/exceljs.js',
+      },
+      spec: {
+        options: {
+          transform: null,
+          browserifyOptions: null,
+        },
+        src: ['./build/spec/browser/exceljs.spec.js'],
+        dest: './build/web/exceljs.spec.js',
+      },
+    },
+
+    terser: {
+      options: {
+        output: {
+          preamble: '/*! ExcelJS <%= grunt.template.today("dd-mm-yyyy") %> */\n',
+          ascii_only: true,
+        },
+      },
+      dist: {
+        options: {
+          // Keep the original source maps from browserify
+          // See also https://www.npmjs.com/package/terser#source-map-options
+          sourceMap: {
+            content: 'inline',
+            url: 'exceljs.min.js.map',
+          },
+        },
+        files: {
+          './dist/exceljs.min.js': ['./dist/exceljs.js'],
+        },
+      },
+      bare: {
+        options: {
+          // Keep the original source maps from browserify
+          // See also https://www.npmjs.com/package/terser#source-map-options
+          sourceMap: {
+            content: 'inline',
+            url: 'exceljs.bare.min.js.map',
+          },
+        },
+        files: {
+          './dist/exceljs.bare.min.js': ['./dist/exceljs.bare.js'],
+        },
+      },
+    },
+
+    // Move source maps to a separate file
+    exorcise: {
+      bundle: {
+        options: {},
+        files: {
+          './dist/exceljs.js.map': ['./dist/exceljs.js'],
+          './dist/exceljs.bare.js.map': ['./dist/exceljs.bare.js'],
+        },
+      },
+    },
+
+    copy: {
+      dist: {
+        files: [
+          {expand: true, src: ['**'], cwd: './build/dist', dest: './dist/es5'},
+          {src: './build/dist/exceljs.nodejs.js', dest: './dist/es5/index.js'},
+          {expand: true, cwd: './src', src: ['**/*.json', '**/*.xml', '**/.rels'], dest: './dist/es5'},
+          {src: './LICENSE', dest: './dist/LICENSE'},
+        ],
+      },
+    },
+
+    jasmine: {
+      options: {
+        version: '3.8.0',
+        customBootFile: '.grunt/grunt-contrib-jasmine/boot.js',
+        noSandbox: true,
+      },
+      dev: {
+        src: ['./dist/exceljs.js'],
+        options: {
+          specs: './build/web/exceljs.spec.js',
+        },
+      },
+    },
+  });
+
+  grunt.registerTask('build', ['babel:dist', 'browserify', 'terser', 'exorcise', 'copy']);
+  grunt.registerTask('ug', ['terser']);
+};
