@@ -76,7 +76,7 @@
     "readable-stream": "^3.6.0",
     "regenerator-runtime": "^0.13.7",
     "saxes": "^5.0.1",
-    "tmp": "^0.2.0",
+    "tmp": "^0.2.6",
     "unzipper": "^0.10.11",
     "uuid": "^9.0.1"
   },
