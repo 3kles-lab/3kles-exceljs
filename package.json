@@ -77,7 +77,7 @@
     "regenerator-runtime": "^0.13.7",
     "saxes": "^5.0.1",
     "tmp": "^0.2.0",
-    "unzipper": "^0.10.11",
+    "unzipper": "^0.12.5",
     "uuid": "^9.0.1"
   },
   "devDependencies": {
